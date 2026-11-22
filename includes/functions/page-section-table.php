@@ -66,7 +66,7 @@ function cc_make_page_sections_column_sortable( $sortable_columns ) {
 add_filter( 'manage_edit-page_sections_sortable_columns', 'cc_make_page_sections_column_sortable' );
 
 // Alphabetically sort by the parent's title via an SQL Join on the meta value
-
+/*
 function cc_sort_sections_by_parent_title( $query ) {
 
     global $pagenow, $wpdb;
@@ -74,6 +74,9 @@ function cc_sort_sections_by_parent_title( $query ) {
     if ( is_admin() && 'edit.php' === $pagenow && $query->is_main_query() && 'page_sections' === $query->get('post_type') ) {
         
         if ( 'page' === $query->get('orderby') ) {
+
+            // Prevent WordPress from flattening the query when orderby is set
+            $query->set( 'hierarchical', true );
 
             $order = ( 'desc' === strtolower( $query->get('order') ) ) ? 'DESC' : 'ASC';
 
@@ -94,10 +97,61 @@ function cc_sort_sections_by_parent_title( $query ) {
     }
 }
 add_action( 'pre_get_posts', 'cc_sort_sections_by_parent_title' );
+*/
+// Join postmeta and posts tables to sort alphabetically by Assigned Page or Parent title
+
+function cc_sort_page_sections_by_location_clauses( $clauses, $query ) {
+
+    global $wpdb;
+
+    if ( is_admin() && $query->is_main_query() && 'page_sections' === $query->get('post_type') ) {
+        
+        if ( 'page' === $query->get('orderby') ) {
+
+            // Prevent WordPress from flattening the query when orderby is set
+            $query->set( 'hierarchical', true );
+
+            // Join the meta table to get the assigned page ID, then join the posts table to get that page's title
+
+            $clauses['join'] .= " LEFT JOIN {$wpdb->postmeta} AS post_meta ON {$wpdb->posts}.ID = post_meta.post_id AND post_meta.meta_key = '_page_id' ";
+            $clauses['join'] .= " LEFT JOIN {$wpdb->posts} AS parent_posts ON post_meta.meta_value = parent_posts.ID ";
+
+            // Determine sort direction (ASC or DESC)
+
+            $order = ( 'desc' === strtolower( $query->get('order') ) ) ? 'DESC' : 'ASC';
+
+            // Push unassigned sections to the bottom when sorting ASC, then sort by target title and menu_order
+
+            $clauses['orderby'] = "
+                CASE WHEN parent_posts.post_title IS NULL THEN 1 ELSE 0 END ASC,
+                parent_posts.post_title {$order},
+                {$wpdb->posts}.menu_order ASC
+            ";
+        }
+    }
+
+    return $clauses;
+}
+add_filter( 'posts_clauses', 'cc_sort_page_sections_by_location_clauses', 10, 2 );
+
+// Keep hierarchical dashes and tree structure when sorting custom columns
+
+function cc_keep_page_sections_hierarchy_on_sort( $views ) {
+
+    global $wp_list_table, $typenow;
+
+    if ( $typenow === 'page_sections' && isset( $wp_list_table ) ) {
+
+        $wp_list_table->hierarchical_display = true;
+    }
+
+    return $views;
+}
+add_filter( 'views_edit-page_sections', 'cc_keep_page_sections_hierarchy_on_sort' );
 
 // Add a dropdown filter at the top of the page_sections list table
 
-function cc_add_assigned_page_dropdown_filter() {
+function cc_add_page_dropdown_filter() {
 
     global $pagenow, $wpdb;
 
@@ -107,20 +161,20 @@ function cc_add_assigned_page_dropdown_filter() {
         
         // Fetch all unique assigned page IDs currently in use to keep the dropdown clean
 
-        $assigned_ids = $wpdb->get_col( "
+        $page_ids = $wpdb->get_col( "
             SELECT DISTINCT meta_value 
             FROM {$wpdb->postmeta} 
-            WHERE meta_key = '_assigned_page_id' AND meta_value != ''
+            WHERE meta_key = '_page_id' AND meta_value != ''
         " );
 
-        if ( ! empty( $assigned_ids ) ) {
+        if ( ! empty( $page_ids ) ) {
 
-            $current_filter = isset( $_GET['filter_assigned_page'] ) ? sanitize_text_field( $_GET['filter_assigned_page'] ) : '';
+            $current_filter = isset( $_GET['filter_page'] ) ? sanitize_text_field( $_GET['filter_page'] ) : '';
             
-            echo '<select name="filter_assigned_page">';
+            echo '<select name="filter_page">';
             echo '<option value="">' . __( 'All Parent Pages', 'text-domain' ) . '</option>';
             
-            foreach ( $assigned_ids as $id ) {
+            foreach ( $page_ids as $id ) {
 
                 if ( ! get_post( $id ) ) continue; // Skip if the parent page was deleted
                 
@@ -137,25 +191,25 @@ function cc_add_assigned_page_dropdown_filter() {
         }
     }
 }
-add_action( 'restrict_manage_posts', 'cc_add_assigned_page_dropdown_filter' );
+add_action( 'restrict_manage_posts', 'cc_add_page_dropdown_filter' );
 
 // Filter the WP_Query results when a dropdown option is selected
 
-function cc_filter_sections_by_assigned_page_dropdown( $query ) {
+function cc_filter_sections_by_page_dropdown( $query ) {
 
     global $pagenow;
 
     if ( is_admin() && 'edit.php' === $pagenow && $query->is_main_query() && 'page_sections' === $query->get('post_type') ) {
 
-        if ( ! empty( $_GET['filter_assigned_page'] ) ) {
+        if ( ! empty( $_GET['filter_page'] ) ) {
 
-            $parent_id = sanitize_text_field( $_GET['filter_assigned_page'] );
+            $parent_id = sanitize_text_field( $_GET['filter_page'] );
             
             // Apply standard meta_query filtering
 
             $meta_query = array(
                 array(
-                    'key'     => '_assigned_page_id',
+                    'key'     => '_page_id',
                     'value'   => $parent_id,
                     'compare' => '='
                 )
@@ -164,4 +218,4 @@ function cc_filter_sections_by_assigned_page_dropdown( $query ) {
         }
     }
 }
-add_action( 'pre_get_posts', 'cc_filter_sections_by_assigned_page_dropdown' );
+add_action( 'pre_get_posts', 'cc_filter_sections_by_page_dropdown' );

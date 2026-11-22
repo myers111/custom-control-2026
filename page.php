@@ -30,11 +30,13 @@ if ( have_posts() ) :
 
         if (strlen($phrase) == 0) { $phrase = get_the_title(); } ?>
 
-        <div id="banner" class="banner" style="background-<?php echo has_post_thumbnail() ? ("image: url('" . get_the_post_thumbnail_url() . "');height: 500px") : ("color: #000000;height: 150px"); ?>">
+        <div id="banner" class="banner<?php echo has_post_thumbnail() ? " background-image\" style='background-image: url(\"" . get_the_post_thumbnail_url() . "\");'" : "\""; ?>>
             <span><?php echo $phrase; ?></span>
-        </div><!-- #banner -->
+        </div><!-- #banner --><?php
 
-        <div id="content" class="content"><?php the_content(); ?></div><?php
+        $content = get_the_content();
+
+        if (strlen($content) > 0) echo '<div id="content" class="content">' . $content . '</div>';
 
         // Target the ID of the page the user is currently visiting
 
