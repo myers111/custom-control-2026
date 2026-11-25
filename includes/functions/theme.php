@@ -71,3 +71,44 @@ function cc_create_section_post_type() {
     register_post_type( 'page_sections', $args );
 }
 add_action( 'init', 'cc_create_section_post_type' );
+
+//Allow SVG uploads for administrators only
+
+add_filter( 'upload_mimes', function ( $mimes ) {
+
+    if ( current_user_can( 'manage_options' ) ) {
+
+        $mimes['svg']  = 'image/svg+xml';
+        $mimes['svgz'] = 'image/svg+xml';
+    }
+
+    return $mimes;
+} );
+
+// Fix WordPress MIME type check for SVGs (prevents upload errors in newer WP versions)
+
+add_filter( 'wp_check_filetype_and_ext', function ( $data, $file, $filename, $mimes ) {
+
+    $ext = pathinfo( $filename, PATHINFO_EXTENSION );
+
+    if ( in_array( strtolower( $ext ), [ 'svg', 'svgz' ], true ) && current_user_can( 'manage_options' ) ) {
+
+        $data['ext']  = strtolower( $ext );
+        $data['type'] = 'image/svg+xml';
+    }
+
+    return $data;
+}, 10, 4 );
+
+// Fix SVG preview sizing in the Media Library grid
+
+add_action( 'admin_head', function () {
+    
+    echo '<style>
+        .attachment .thumbnail img[src$=".svg"],
+        .attachment .thumbnail img[src$=".svgz"] {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>';
+} );
