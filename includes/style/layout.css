@@ -126,8 +126,8 @@ div.section-text {
     padding-top: 15px;
 }
 
-div.section-row.is-child-section:not(:first-child) div.section-text {
-    border-top: 1px solid #747474;
+div.section-row.is-child-section + div.section-row.is-child-section div.section-text {
+    border-top: 1px solid #b9b7b7;
 }
 
 /* Footer ************************************************************************************************************************************/
