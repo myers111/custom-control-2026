@@ -20,7 +20,8 @@ a {
 	text-decoration: none;
 }
 
-p, ul, ol {
+p, ul, ol, a, span, div {
+	color: #747474;
 	color: #747474;
 }
 

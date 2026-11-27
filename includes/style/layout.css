@@ -44,11 +44,6 @@ header div.right-box {
     justify-content: flex-end;
 }
 
-header div.right-box span,
-header div.right-box span a {
-	color: #7f7f7f;
-}
-
 /* Banner ************************************************************************************************************************************/
 
 div.banner {
@@ -117,16 +112,21 @@ div.section-image, div.section-text {
 
 div.section-image {
     width: 200px;
-    height: 200px;
     margin-right: 20px;
     flex-grow: 0;      
     flex-shrink: 0;    
 }
 
+div.section-image.available {
+    height: 200px;
+}
+
 div.section-image img {
+    padding-top: 15px;
     width: 100%;
     height: 100%;
     object-fit: contain;
+    object-position: top;
 }
 
 div.section-text {
@@ -139,6 +139,23 @@ div.section-row.is-child-section + div.section-row.is-child-section div.section-
     border-top: 1px solid #b9b7b7;
 }
 
+/* Contact Us ************************************************************************************************************************************/
+
+.contact-info {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.contact-info table td {
+    padding: 5px;
+    vertical-align: middle;
+    line-height: 1;
+}
+
+.contact-info table td:nth-child(3) img {
+    margin-left: 40px;
+}
+
 /* Footer ************************************************************************************************************************************/
 
 div.copyright {
@@ -147,4 +164,5 @@ div.copyright {
     font-size: 14px;
     color: #7f7f7f;
 	border-top: 1px solid #000;
+    margin-top: 20px;
 }

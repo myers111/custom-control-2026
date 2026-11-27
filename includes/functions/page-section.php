@@ -11,7 +11,7 @@ function cc_render_page_section( $post_id, $depth = 0 ) {
     $depth_class = ( $depth > 0 ) ? 'is-child-section depth-' . $depth : 'is-parent-section'; ?>
 
     <div class="section-row <?php echo esc_attr( $depth_class ); ?>">
-        <div class="section-image">
+        <div class="section-image <?php if ( has_post_thumbnail( $post_id ) ) { echo "available"; } ?>">
             <?php if ( has_post_thumbnail( $post_id ) ) { ?>
                 <img src="<?php echo esc_url( get_the_post_thumbnail_url( $post_id, array(200,200) ) ); ?>" alt="<?php echo esc_attr( get_the_title( $post_id ) ); ?>" /><?php                
              } ?>
