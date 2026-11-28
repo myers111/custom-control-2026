@@ -32,7 +32,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<img src="<?php echo esc_url( get_template_directory_uri() ); ?>/images/logo.png" alt="Home" />
 			</a>
 		</div>
-		<div class="center-box">
+		<div class="right-box">
 			<nav class="theme-navigation-wrapper"> <?php
 				if ( has_nav_menu( 'primary-menu' ) ) {
 					wp_nav_menu( array(
@@ -43,8 +43,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 					) );
 				} ?>
 			</nav>
-		</div>
-		<div class="right-box">
-			<span><a href="tel:+19137220343">913-722-0343</a>&nbsp;|&nbsp;<a href="mailto:sales@customcontrolmfr.com">sales@customcontrolmfr.com</a></span>
 		</div>
 	</header>

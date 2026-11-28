@@ -7,7 +7,7 @@ header {
     height: 80px;
     width: 100%;
     /* Optional padding so the outer images don't touch the absolute screen edge */
-    padding: 0 20px; 
+    padding: 20px 15%; 
     box-sizing: border-box;
 }
 
