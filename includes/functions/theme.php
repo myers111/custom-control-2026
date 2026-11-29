@@ -12,7 +12,7 @@ function cc_theme_enqueue_styles() {
 
     wp_enqueue_style( 'global', CC_THEME_URI . 'includes/style/global.css' );
     wp_enqueue_style( 'layout', CC_THEME_URI . 'includes/style/layout.css' );
-    /*wp_enqueue_style( 'layout', CC_THEME_URI . 'includes/style/layout-mobile.css' );*/
+    wp_enqueue_style( 'layout-mobile', CC_THEME_URI . 'includes/style/layout-mobile.css' );
 }
 add_action( 'wp_enqueue_scripts', 'cc_theme_enqueue_styles' );
 
