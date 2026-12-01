@@ -1,13 +1,13 @@
 /* Tablet & Desktop Viewports (768px and up) */
 @media screen and (max-width: 1000px) {
 
-    div.map {
-        height: 700px;
+    ul.contact-info {
+        grid-template-columns: 1fr; /* 1 column */
+        grid-template-rows: auto;   /* Reset row constraint */
+        grid-auto-flow: row;        /* Stack naturally top-to-bottom */
     }
-}
-@media screen and (max-width: 500px) {
 
     div.map {
-        height: 400px;
+        display: none;
     }
 }

@@ -14,13 +14,14 @@
     }
 
     div.banner span {
-        font-size: 26px;
+        font-size: 40px;
     }
 
     ul.mega-menu, ul.mega-menu-horizontal li {
         border-top: 2px solid #000000;
     }
 }
+
 @media screen and (max-width: 500px) {
 
     body {
@@ -36,6 +37,6 @@
     }
 
     div.banner span {
-        font-size: 22px;
+        font-size: 20px;
     }
 }

@@ -1,24 +1,23 @@
 
 /* Contact Us ************************************************************************************************************************************/
 
-.contact-info {
+ul.contact-info {
+    list-style: none;
+    padding: 0;
     margin-left: auto;
     margin-right: auto;
-}
-
-.contact-info table td {
-    padding: 5px;
-    vertical-align: middle;
-    line-height: 1;
-}
-
-.contact-info table td:nth-child(3) img {
-    margin-left: 40px;
+    display: grid;
+  
+    /* Desktop (1000px and wider): 2 columns, 3 rows high */
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column; /* Fills column 1 (3 items) before column 2 (2 items) */
+    gap: 12px 24px; /* 12px row gap, 24px column gap */
 }
 
 div.map {
     width: 100%;
-    height: 1000px;
+    height: 600px;
     margin-top: 20px;
     padding-top: 40px;
     border-top: 1px solid #7f7f7f;
