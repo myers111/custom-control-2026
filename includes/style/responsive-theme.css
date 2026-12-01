@@ -1,6 +1,10 @@
 /* Tablet & Desktop Viewports (768px and up) */
 @media screen and (max-width: 1000px) {
 
+    body {
+        font-size: 20px;
+    }
+
     header {
         padding: 20px 15%; 
     }
@@ -9,11 +13,19 @@
         height: 400px;
     }
 
+    div.banner span {
+        font-size: 26px;
+    }
+
     ul.mega-menu, ul.mega-menu-horizontal li {
         border-top: 2px solid #000000;
     }
 }
 @media screen and (max-width: 500px) {
+
+    body {
+        font-size: 18px;
+    }
 
     header {
         padding: 10px 5%; 
@@ -21,5 +33,9 @@
 
     div.banner.background-image {
         height: 200px;
+    }
+
+    div.banner span {
+        font-size: 22px;
     }
 }

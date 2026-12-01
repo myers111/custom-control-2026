@@ -1,0 +1,13 @@
+/* Tablet & Desktop Viewports (768px and up) */
+@media screen and (max-width: 1000px) {
+
+    div.map {
+        height: 700px;
+    }
+}
+@media screen and (max-width: 500px) {
+
+    div.map {
+        height: 400px;
+    }
+}
