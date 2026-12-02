@@ -1,8 +1,8 @@
 /* Tablet & Desktop Viewports (768px and up) */
 @media screen and (max-width: 1000px) {
 
-    ul.contact-info {
-        grid-template-columns: 1fr; /* 1 column */
+    div.contact-info ul {
+        grid-template-columns: auto; /* 1 column */
         grid-template-rows: auto;   /* Reset row constraint */
         grid-auto-flow: row;        /* Stack naturally top-to-bottom */
     }

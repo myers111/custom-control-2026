@@ -61,7 +61,7 @@ div.banner span {
     line-height: 1; /* Prevents the invisible font-box from spilling out */
     color: white;
     font-weight: bold;
-    font-size: 60px;
+    font-size: 100px;
 }
 
 /* Content ************************************************************************************************************************************/
