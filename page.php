@@ -38,42 +38,7 @@ if ( have_posts() ) :
 
         if (strlen($content) > 0) echo '<div id="content" class="content">' . $content . '</div>';
 
-        // Target the ID of the page the user is currently visiting
-
-        $current_page_id = get_the_ID();
-
-        // Fetch only the sections explicitly assigned to this page
-
-        $args = array(
-            'post_type'      => 'page_sections',
-            'posts_per_page' => -1,
-            'orderby'        => 'menu_order', 
-            'order'          => 'ASC',
-            'meta_query'     => array(
-                array(
-                    'key'     => '_assigned_page_id', // The custom meta key we registered
-                    'value'   => $current_page_id,    // Must match the current page ID
-                    'compare' => '=',
-                ),
-            ),
-        );
-
-        $sections_query = new WP_Query( $args );
-
-        if ( $sections_query->have_posts() ) {
-
-            echo '<div class="sections-container">'; // Layout wrapper
-
-            while ( $sections_query->have_posts() ) : $sections_query->the_post();
-
-                cc_render_page_section( get_the_ID() );
-
-            endwhile;
-
-            echo '</div>'; // End layout wrapper
-
-            wp_reset_postdata();
-        }
+        cc_render_page_sections( get_the_ID(), false ); // Render the sections assigned to this page, passing false for the front page flag
 
     endwhile;
 

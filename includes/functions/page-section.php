@@ -6,6 +6,42 @@
  * @since 1.0.0
  */
 
+function cc_render_page_sections( $page_id, $is_front_page = false ) {
+
+        // Fetch only the sections explicitly assigned to this page
+
+    $args = array(
+        'post_type'      => 'page_sections',
+        'posts_per_page' => -1,
+        'orderby'        => 'menu_order', 
+        'order'          => 'ASC',
+        'meta_query'     => array(
+            array(
+                'key'     => '_assigned_page_id', // The custom meta key we registered
+                'value'   => $page_id,    // Must match the current page ID
+                'compare' => '=',
+            ),
+        ),
+    );
+
+    $sections_query = new WP_Query( $args );
+
+    if ( $sections_query->have_posts() ) { ?>
+
+        <div class="sections-container<?php echo $is_front_page ? ' home' : ''; ?>"><?php // Layout wrapper
+
+        while ( $sections_query->have_posts() ) : $sections_query->the_post();
+
+            cc_render_page_section( get_the_ID() );
+
+        endwhile;
+
+        echo '</div>'; // End layout wrapper
+
+        wp_reset_postdata();
+    }
+}
+
 function cc_render_page_section( $post_id, $depth = 0 ) {
 
     $depth_class = ( $depth > 0 ) ? 'is-child-section depth-' . $depth : 'is-parent-section'; ?>

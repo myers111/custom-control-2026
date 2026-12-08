@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 
-	<header>
+	<header class="site-header">
 		<div class="left-box">
 			<a href="<?php echo esc_url( home_url( '/' ) ); ?>">
 				<img src="<?php echo esc_url( get_template_directory_uri() ); ?>/images/logo.png" alt="Home" />
