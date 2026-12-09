@@ -17,8 +17,8 @@ function cc_render_page_sections( $page_id, $is_front_page = false ) {
         'order'          => 'ASC',
         'meta_query'     => array(
             array(
-                'key'     => '_assigned_page_id', // The custom meta key we registered
-                'value'   => $page_id,    // Must match the current page ID
+                'key'     => '_assigned_page_id',   // The custom meta key we registered
+                'value'   => $page_id,              // Must match the current page ID
                 'compare' => '=',
             ),
         ),
@@ -46,7 +46,7 @@ function cc_render_page_section( $post_id, $depth = 0 ) {
 
     $depth_class = ( $depth > 0 ) ? 'is-child-section depth-' . $depth : 'is-parent-section'; ?>
 
-    <div class="section-row <?php echo esc_attr( $depth_class ); ?>">
+    <div class="section <?php echo esc_attr( $depth_class ); ?>">
         <?php if ( has_post_thumbnail( $post_id ) ) { ?>
         <div class="section-image">
             <img src="<?php echo esc_url( get_the_post_thumbnail_url( $post_id, array(200,200) ) ); ?>" alt="<?php echo esc_attr( get_the_title( $post_id ) ); ?>" />
@@ -56,7 +56,7 @@ function cc_render_page_section( $post_id, $depth = 0 ) {
         
             if ( $depth === 0 ) {
 
-                echo "<h2>" . esc_html( get_the_title( $post_id ) ) . "</h2>";
+                echo "<h4>" . esc_html( get_the_title( $post_id ) ) . "</h4>";
             }
             else {
 
@@ -67,7 +67,7 @@ function cc_render_page_section( $post_id, $depth = 0 ) {
             
             if (strlen($content) > 0) echo apply_filters( 'the_content', $content ); ?>
         </div>
-    </div><!-- section-row --><?php 
+    </div><!-- section --><?php 
 
     // Query for any child sections assigned to this specific section
 
