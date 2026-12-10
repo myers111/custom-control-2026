@@ -97,6 +97,11 @@ div.sections-container {
     padding: 0 15%;
 }
 
+div.child-sections-container {
+    display: flex;
+    flex-direction: column;
+}
+
 div.section {
     display: flex;
 }
@@ -125,10 +130,30 @@ div.section-text {
 
 /* Home Section ************************************************************************************************************************************/
 
-div.sections-container.home div.section.is-child-section {
+div.child-sections-container.home {
     flex-direction: row;
+    gap: 15px; /* Controls the exact space between each child div */
 }
 
+div.child-sections-container.home > div.section {
+    flex: 1 1 0; /* Forces equal widths regardless of text/content length */
+    min-width: 0; /* Prevents long words or images from breaking the equal-width layout */
+    border: 3px solid #b9b7b7;
+    border-radius: 12px;
+    background-color: #f3eded;
+}
+
+div.child-sections-container.home > div.section div.section-text {
+    font-size: 18px;
+    padding: 10px;
+    color: #000000;
+}
+
+/* Force long words in the h3 to wrap onto the next line */
+div.child-sections-container.home > div.section div.section-text h6 {
+    overflow-wrap: break-word;
+    word-wrap: break-word; /* Fallback for older browsers */
+}
 /* Page Section ************************************************************************************************************************************/
 
 div.sections-container:not(.home) div.section-image {

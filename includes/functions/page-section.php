@@ -32,7 +32,7 @@ function cc_render_page_sections( $page_id, $is_front_page = false ) {
 
         while ( $sections_query->have_posts() ) : $sections_query->the_post();
 
-            cc_render_page_section( get_the_ID() );
+            cc_render_page_section( get_the_ID(), $is_front_page );
 
         endwhile;
 
@@ -42,7 +42,7 @@ function cc_render_page_sections( $page_id, $is_front_page = false ) {
     }
 }
 
-function cc_render_page_section( $post_id, $depth = 0 ) {
+function cc_render_page_section( $post_id, $is_front_page, $depth = 0 ) {
 
     $depth_class = ( $depth > 0 ) ? 'is-child-section depth-' . $depth : 'is-parent-section'; ?>
 
@@ -82,11 +82,15 @@ function cc_render_page_section( $post_id, $depth = 0 ) {
 
     $child_sections = get_posts( $child_args );
 
-    if ( ! empty( $child_sections ) ) {
+    if ( ! empty( $child_sections ) ) { ?>
+
+        <div class="child-sections-container<?php echo $is_front_page ? ' home' : ''; ?>"><?php // Child layout wrapper
 
         foreach ( $child_sections as $child ) { // Recursively render each child (and any sub-children)
 
-            cc_render_page_section( $child->ID, $depth + 1 );
+            cc_render_page_section( $child->ID, $is_front_page, $depth + 1 );
         }
+
+        echo '</div>'; // End child layout wrapper
     }
 }
