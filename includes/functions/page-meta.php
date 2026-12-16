@@ -11,7 +11,7 @@
 function cc_add_meta_box() {
 
     add_meta_box(
-        'theme_properties meta box',
+        'theme_properties_meta_box',
         'Theme Properties',
         'cc_render_meta_box',
         'page', // Change to 'page' or custom post type if needed

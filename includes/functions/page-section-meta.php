@@ -11,12 +11,12 @@
 function cc_add_section_page_assignment_meta_box() {
 
     add_meta_box(
-        'section_page_assignment',          // Unique ID
-        'Assign to Page',                   // Box title
-        'cc_render_section_page_assignment_box', // Callback function to render HTML
-        'page_sections',                    // Post type to display it on
-        'side',                             // Context ('normal', 'side', 'advanced')
-        'default'                           // Priority
+        'section_page_assignment',                  // Unique ID
+        'Assign To Page',                           // Box title
+        'cc_render_section_page_assignment_box',    // Callback function to render HTML
+        'page_sections',                            // Post type to display it on
+        'side',                                     // Context ('normal', 'side', 'advanced')
+        'default'                                   // Priority
     );
 }
 add_action( 'add_meta_boxes', 'cc_add_section_page_assignment_meta_box' );
@@ -40,6 +40,7 @@ function cc_render_section_page_assignment_box( $post ) {
         'selected'         => $current_page_id,
         'show_option_none' => '-- Select a Page --',
         'sort_column'      => 'post_title',
+        'class'            => 'page-section-page-dropdown',
     ) );
 }
 
