@@ -138,9 +138,9 @@ div.child-sections-container.home {
 div.child-sections-container.home > div.section {
     flex: 1 1 0; /* Forces equal widths regardless of text/content length */
     min-width: 0; /* Prevents long words or images from breaking the equal-width layout */
-    border: 3px solid #b9b7b7;
+    border: 2px solid #b9b7b7;
     border-radius: 12px;
-    background-color: #f3eded;
+    background-color: #edeef3ea;
 }
 
 div.child-sections-container.home > div.section div.section-text {
