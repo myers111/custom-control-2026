@@ -35,13 +35,13 @@ if ( have_posts() ) :
             </div><!-- #banner --><?php
 
         endif;
-
+/*
         $content = get_the_content();
 
         if (strlen($content) > 0) echo '<div id="content" class="content">' . $content . '</div>';
 
         cc_render_page_sections( get_the_ID(), true ); // Render the sections assigned to this page, passing true for the front page flag
-
+*/
     endwhile;
 
 endif;

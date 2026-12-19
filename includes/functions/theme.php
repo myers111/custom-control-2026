@@ -12,10 +12,10 @@ function cc_theme_enqueue_styles() {
 
     wp_enqueue_style( 'global', CC_THEME_URI . 'includes/style/global.css' );
     wp_enqueue_style( 'theme', CC_THEME_URI . 'includes/style/theme.css' );
-    wp_enqueue_style( 'content', CC_THEME_URI . 'includes/style/content.css' );
+/*    wp_enqueue_style( 'content', CC_THEME_URI . 'includes/style/content.css' );
     wp_enqueue_style( 'responsive-theme', CC_THEME_URI . 'includes/style/responsive-theme.css' );
     wp_enqueue_style( 'responsive-content', CC_THEME_URI . 'includes/style/responsive-content.css' );
-}
+*/}
 add_action( 'wp_enqueue_scripts', 'cc_theme_enqueue_styles' );
 
 function cc_theme_setup() {
@@ -31,11 +31,26 @@ function cc_theme_setup_features() {
     // CRITICAL: This line forces WordPress to display the Featured Image button
     add_theme_support( 'post-thumbnails' ); 
 
+    add_theme_support('title-tag');
+
+    add_theme_support('custom-logo', array(
+        'height'      => 80,
+        'width'       => 280,
+        'flex-height' => true,
+        'flex-width'  => true,
+    ));
+
     // Your existing editor styles setup from earlier
     add_theme_support( 'editor-styles' ); 
     add_editor_style( 'style-editor.css' ); 
 }
 add_action( 'after_setup_theme', 'cc_theme_setup_features' );
+
+function ccm_enqueue_assets() {
+    wp_enqueue_style('cc-fonts', 'https://googleapis.com', array(), null);
+    wp_enqueue_style('cc-style', get_stylesheet_uri(), array(), '1.0.0');
+}
+add_action('wp_enqueue_scripts', 'cc_enqueue_assets');
 
 function cc_create_section_post_type() {
     
