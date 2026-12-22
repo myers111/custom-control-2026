@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 get_header(); 
-
+/*
 if ( have_posts() ) :
     
 	while ( have_posts() ) : the_post();
@@ -35,15 +35,15 @@ if ( have_posts() ) :
             </div><!-- #banner --><?php
 
         endif;
-/*
+
         $content = get_the_content();
 
         if (strlen($content) > 0) echo '<div id="content" class="content">' . $content . '</div>';
 
         cc_render_page_sections( get_the_ID(), true ); // Render the sections assigned to this page, passing true for the front page flag
-*/
+
     endwhile;
 
 endif;
-
+*/
 get_footer();

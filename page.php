@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 get_header();
-
+/*
 if ( have_posts() ) :
     
 	while ( have_posts() ) : the_post();
@@ -33,15 +33,15 @@ if ( have_posts() ) :
         <div id="banner" class="banner<?php echo has_post_thumbnail() ? " background-image\" style='background-image: url(\"" . get_the_post_thumbnail_url() . "\");'" : "\""; ?>>
             <span><?php echo $phrase; ?></span>
         </div><!-- #banner --><?php
-/*
+
         $content = get_the_content();
 
         if (strlen($content) > 0) echo '<div id="content" class="content">' . $content . '</div>';
 
         cc_render_page_sections( get_the_ID(), false ); // Render the sections assigned to this page, passing false for the front page flag
-*/
+
     endwhile;
 
 endif;
-
+*/
 get_footer();

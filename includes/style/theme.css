@@ -1,183 +1,86 @@
 
-/* Accounts for the WordPress admin bar when you are logged in */
-body.admin-bar .site-header {
-    top: 32px;
+* {
 }
 
-/* Header ************************************************************************************************************************************/
-
-header.site-header {
-    float: none;
-    display: flex;     
-    align-items: center;       
-    width: 100%;
-    /* Optional padding so the outer images don't touch the absolute screen edge */
-    padding: 10px 15%; 
-    box-sizing: border-box;
-
-    /* Makes the header stick to the top of the page when scrolling */
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    background-color: #ffffff; /* Prevents page text from showing through */
-    width: 100%;
+:root {
+  --bg-charcoal: #1E242B;
+  --bg-charcoal-dark: #15191E;
+  --bg-light: #F4F6F8;
+  --bg-white: #FFFFFF;
+  --accent-red: #A61C1C;
+  --accent-red-hover: #821414;
+  --text-dark: #1E242B;
+  --text-muted: #52606D;
+  --text-light: #F8FAFC;
+  --border-subtle: #CBD2D9;
+  --font-heading: 'Rajdhani', sans-serif;
+  --font-body: 'Inter', sans-serif;
 }
 
-/* Shared layout style for all three container divs */
-header.site-header div {
-    display: flex;
-    align-items: center;       
-    height: 100%;      
+* {
+	margin: 0px;
+    padding: 0px;
+    border: 0px;
+	box-sizing: border-box;
 }
 
-/* Left box expands and pushes its contents to the far left */
-header.site-header div.left-box {
-    flex-grow: 1;
-    justify-content: flex-start;
+body {
+  font-family: var(--font-body);
+  color: var(--text-dark);
+  background-color: var(--bg-light);
+  line-height: 1.6;
 }
 
-/* Keeps images proportional */
-header.site-header div.left-box img {
-    max-width: 100%;
-    max-height: 100%;
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.2s ease;
+}
+/*
+h1, h2, h3, h4, h5, h6 {
+    margin-bottom: 0.5em;
+	font-family: Arial, Helvetica, sans-serif;
+	font-weight: bold;
+	color: #000000;
 }
 
-/* Right box expands and pushes its contents to the far right */
-header.site-header div.right-box {
-    flex-grow: 1;
-    justify-content: flex-end;
+a {
+	text-decoration: none;
 }
 
-/* Banner ************************************************************************************************************************************/
-
-div.banner {
-    width: 100%;
-    display: flex;
-    align-items: center; 
-    justify-content: center; /* Centers text horizontally too */
+p, ul, ol, a, span, div {
+	color: #747474;
 }
 
-div.banner.background-image {
-    height: 600px;
-    background-size: cover;
-    background-position: center bottom;
-    background-repeat: no-repeat;
+p {
+	margin: 0 0 1em;
 }
 
-div.banner:not(.background-image) {
-    background-color: #000000;
-    height: 200px;
+ul, ol {
+	margin-left: 20px;
 }
 
-div.banner span {
-    display: block;
-    line-height: 1; /* Prevents the invisible font-box from spilling out */
-    color: white;
-    font-weight: bold;
-    font-size: 100px;
+h1 {
+	font-size: 2.2em;
 }
 
-/* Content ************************************************************************************************************************************/
-
-div.content {
-    display: flex;
-    flex-direction: column;
-    padding: 30px 15% 0 15%;
+h2 {
+	font-size: 2em;
 }
 
-div.content ul {
-	margin: 0 0 20px 20px;
+h3 {
+	font-size: 1.8em;
 }
 
-/* Section ************************************************************************************************************************************/
-
-div.sections-container {
-    display: flex;
-    flex-direction: column;
-    padding: 0 15%;
+h4 {
+	font-size: 1.6em;
 }
 
-div.child-sections-container {
-    display: flex;
-    flex-direction: column;
+h5 {
+	font-size: 1.4em;
 }
 
-div.section {
-    display: flex;
+h6 {
+	font-size: 1.2em;
 }
-
-div.section.is-parent-section {
-    border-top: 1px solid red;
-    padding-top: 20px;
-}
-
-div.section-image {
-    flex-grow: 0;      
-    flex-shrink: 0;    
-}
-
-div.section-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: top;
-}
-
-div.section-text {
-    flex-grow: 1;
-    flex-direction: column;
-}
-
-/* Home Section ************************************************************************************************************************************/
-
-div.child-sections-container.home {
-    flex-direction: row;
-    gap: 15px; /* Controls the exact space between each child div */
-}
-
-div.child-sections-container.home > div.section {
-    flex: 1 1 0; /* Forces equal widths regardless of text/content length */
-    min-width: 0; /* Prevents long words or images from breaking the equal-width layout */
-    border: 2px solid #b9b7b7;
-    border-radius: 12px;
-    background-color: #edeef3ea;
-}
-
-div.child-sections-container.home > div.section div.section-text {
-    font-size: 18px;
-    padding: 10px;
-    color: #000000;
-}
-
-/* Force long words in the h3 to wrap onto the next line */
-div.child-sections-container.home > div.section div.section-text h6 {
-    overflow-wrap: break-word;
-    word-wrap: break-word; /* Fallback for older browsers */
-}
-/* Page Section ************************************************************************************************************************************/
-
-div.sections-container:not(.home) div.section-image {
-    width: 200px;
-    height: 200px;
-    margin-right: 20px; 
-}
-
-div.sections-container:not(.home) div.section.is-child-section + div.section.is-child-section div.section-image,
-div.sections-container:not(.home) div.section.is-child-section + div.section.is-child-section div.section-text {
-    padding-top: 20px;
-}
-
-div.sections-container:not(.home) div.section.is-child-section + div.section.is-child-section div.section-text {
-    border-top: 1px solid #b9b7b7;
-}
-
-/* Footer ************************************************************************************************************************************/
-
-div.copyright {
-    text-align: center;
-    padding: 10px 0;
-    font-size: 14px;
-    color: #7f7f7f;
-	border-top: 1px solid #000;
-    margin-top: 20px;
-}
+*/

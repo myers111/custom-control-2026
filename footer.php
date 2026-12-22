@@ -12,10 +12,8 @@
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
-}
-
-?>
-		<div class="copyright">&#169; <?php echo date("Y"); ?>&nbsp;Custom Control Mfr. All Rights Reserved.</div>
-		<?php wp_footer(); ?>
-	</body>
+} ?>
+	<div class="copyright">&#169; <?php echo date("Y"); ?>&nbsp;Custom Control Mfr. All Rights Reserved.</div>
+	<?php wp_footer(); ?>
+</body>
 </html>
