@@ -53,7 +53,7 @@ function ccm_enqueue_assets() {
     wp_enqueue_style('cc-style', get_stylesheet_uri(), array(), '1.0.0');
 }
 add_action('wp_enqueue_scripts', 'cc_enqueue_assets');
-
+/*
 function cc_create_section_post_type() {
     
     $labels = array(
@@ -131,3 +131,4 @@ add_action( 'admin_head', function () {
         }
     </style>';
 } );
+*/
