@@ -34,18 +34,22 @@ function cc_render_meta_box( $post ) {
         <button type="button" class="button hide-if-no-js" id="set-secondary-image" style="<?php echo $image_url ? 'display:none;' : 'width:100%;'; ?>"
             >Set secondary image
         </button>
-         <div id="secondary-image-preview" style="<?php echo $image_url ? '' : 'display:none;'; ?> position:relative;border:2px dotted #000; padding:5px;">
-            <a href="#" id="change-secondary-image" style="display:block;">
-                <img src="<?php echo esc_url( $image_url ); ?>"
-                    aria-label="<?php echo "Replace " . esc_attr( $image_title ); ?>" 
-                    data-tooltip="<?php echo "Replace " . esc_attr( $image_title ); ?>" 
-                    style="width:auto; height:100px; display:block;" />
+         <div id="secondary-image-preview" style="<?php echo $image_url ? '' : 'display:none;'; ?> position:relative;width:fit-content; max-width:100%; margin:0 auto;border:2px dotted #000;padding:5px;">
+            <a href="#" 
+                id="change-secondary-image" 
+                class="wp-style-tooltip" 
+                aria-label="<?php echo "Replace " . esc_attr( $image_title ); ?>" 
+                data-tooltip="<?php echo "Replace " . esc_attr( $image_title ); ?>" 
+                style="display:block;">
+                <img src="<?php echo esc_url( $image_url ); ?>" 
+                    alt=""
+                    style="max-width:100% height:100px; display:block;" />
             </a>
             <button type="button"
                 id="remove-secondary-image"
                 aria-label="<?php esc_attr_e( 'Remove', 'textdomain' ); ?>"
                 data-tooltip="<?php esc_attr_e( 'Remove', 'textdomain' ); ?>"
-                style="position:absolute; top:2px; right:2px; border:none; border-radius:5%; background:rgba(224, 230, 236, 0.85); color:#000; font-size:24px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:5px;">
+                style="position:absolute; top:2px; right:2px; border:none; border-radius:5%; background:rgba(224, 230, 236, 0.85); color:#000; font-size:26px; line-height:0.7em; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:3px;">
                 &times;
             </button>
         </div>
@@ -143,5 +147,49 @@ function cc_secondary_image_scripts( $hook ) {
     ";
 
     wp_add_inline_script( 'jquery-core', $inline_js );
+
+    $inline_css = "
+        .wp-style-tooltip {
+            position: relative;
+        }
+
+        .wp-style-tooltip::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: calc(100% + 6px);
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e1e1e;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 1.4;
+            padding: 4px 8px;
+            border-radius: 2px;
+            white-space: nowrap;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            pointer-events: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.12s ease;
+            z-index: 100000;
+        }
+
+        /* Keep the corner X tooltip from clipping off the right edge of the sidebar */
+        .wp-style-tooltip.tooltip-align-right::after {
+            left: auto;
+            right: 0;
+            transform: none;
+        }
+
+        .wp-style-tooltip:hover::after,
+        .wp-style-tooltip:focus-visible::after {
+            opacity: 1;
+            visibility: visible;
+        }
+    ";
+
+    wp_add_inline_style( 'wp-admin', $inline_css );
 }
 add_action( 'admin_enqueue_scripts', 'cc_secondary_image_scripts' );
