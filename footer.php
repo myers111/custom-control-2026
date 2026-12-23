@@ -13,7 +13,82 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 } ?>
-	<div class="copyright">&#169; <?php echo date("Y"); ?>&nbsp;Custom Control Mfr. All Rights Reserved.</div>
-	<?php wp_footer(); ?>
+
+<section class="cta-strip">
+  <div class="container cta-strip-inner">
+    <h2>Need Turnkey Industrial Controls, Custom Panels, or Equipment Centers?</h2>
+    <a href="<?php echo esc_url(home_url('/contact-us')); ?>" class="btn-primary">Speak With an Automation Engineer &rarr;</a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <!-- White Box Containing Logo & Address -->
+      <div class="footer-brand-card">
+        <?php
+        if (has_custom_logo()) {
+            $custom_logo_id = get_theme_mod('custom_logo');
+            $logo = wp_get_attachment_image_src($custom_logo_id, 'full');
+            echo '<img src="' . esc_url($logo[0]) . '" alt="' . esc_attr(get_bloginfo('name')) . '">';
+        }
+        ?>
+        <div class="footer-address">
+          <p><strong>Overland Park, KS &bull; Headquarters</strong></p>
+          <p>+1 (800) 995-9999</p>
+          <p>sales@customcontrolmfr.com</p>
+          <p>UL 508A / 698A Listed Panel Shop</p>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="<?php echo esc_url(home_url('/services/engineering')); ?>">Engineering</a></li>
+          <li><a href="<?php echo esc_url(home_url('/services/programming')); ?>">Programming</a></li>
+          <li><a href="<?php echo esc_url(home_url('/services/assembly-packaging')); ?>">Assembly &amp; Packaging</a></li>
+          <li><a href="<?php echo esc_url(home_url('/services/network-design')); ?>">Network Design</a></li>
+          <li><a href="<?php echo esc_url(home_url('/services/project-administration')); ?>">Project Administration</a></li>
+          <li><a href="<?php echo esc_url(home_url('/services/field-commissioning')); ?>">Field Commissioning</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Industries</h4>
+        <ul>
+          <li><a href="<?php echo esc_url(home_url('/industries/aviation-fueling')); ?>">Aviation Fueling</a></li>
+          <li><a href="<?php echo esc_url(home_url('/industries/equipment-centers')); ?>">Equipment Centers</a></li>
+          <li><a href="<?php echo esc_url(home_url('/industries/food-processing')); ?>">Food Processing</a></li>
+          <li><a href="<?php echo esc_url(home_url('/industries/natural-gas')); ?>">Natural Gas</a></li>
+          <li><a href="<?php echo esc_url(home_url('/industries/microgrid')); ?>">Microgrid</a></li>
+          <li><a href="<?php echo esc_url(home_url('/industries/power')); ?>">Power</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>About Us</h4>
+        <ul>
+          <li><a href="<?php echo esc_url(home_url('/about-us')); ?>">Our Facility &amp; Team</a></li>
+          <li><a href="<?php echo esc_url(home_url('/about-us')); ?>">UL 508A Certifications</a></li>
+          <li><a href="<?php echo esc_url(home_url('/about-us')); ?>">Quality &amp; FAT Testing</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <ul>
+          <li><a href="<?php echo esc_url(home_url('/contact-us')); ?>">Submit an RFQ</a></li>
+          <li><a href="<?php echo esc_url(home_url('/contact-us')); ?>">Engineering Inquiry</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      &copy; <?php echo date('Y'); ?> Custom Control Mfr. All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<?php wp_footer(); ?>
 </body>
 </html>
