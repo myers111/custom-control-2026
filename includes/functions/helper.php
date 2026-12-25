@@ -37,11 +37,7 @@ function cc_menu_sitemap( $location_slug = 'primary-menu' ) {
         foreach ( $items_by_parent[ $parent_id ] as $item ) {
 
             $output .= $parent_id === 0 ? '<h4>' : '<li>';
-            $output .= sprintf(
-                '<a href="%s">%s</a>',
-                esc_url( $item->url ),
-                esc_html( $item->title )
-            );
+            $output .= ( $item->url === '#' ? esc_html( $item->title ) : sprintf( '<a href="%s" class="footer-link">%s</a>', esc_url( $item->url ), esc_html( $item->title ) ) );
             $output .= $parent_id === 0 ? '</h4>' : '</li>';
 
             // Recursively append any sub-menu items
