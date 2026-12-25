@@ -1,9 +1,88 @@
+.cta-strip {
+  background-color: var(--bg-charcoal);
+  border-top: 1px solid #323F4B;
+  border-bottom: 3px solid var(--accent-red);
+  padding: 36px 0;
+  color: var(--bg-white);
+}
 
-div.copyright {
-    text-align: center;
-    padding: 10px 0;
-    font-size: 14px;
-    color: #7f7f7f;
-	border-top: 1px solid #000;
-    margin-top: 20px;
+.cta-strip-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.cta-strip h2 {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+}
+
+/* Charcoal Footer with White Logo & Address Card */
+.site-footer {
+  background-color: var(--bg-charcoal-dark);
+  color: #CBD2D9;
+  padding: 64px 0 32px;
+  font-size: 0.9rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr 1fr;
+  gap: 32px;
+  padding-bottom: 44px;
+  border-bottom: 1px solid #2D3748;
+}
+
+.footer-brand-card {
+  background-color: var(--bg-white);
+  color: var(--text-dark);
+  padding: 22px;
+  border-radius: 4px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.footer-brand-card img {
+  max-width: 210px;
+  height: auto;
+  display: block;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #E4E7EB;
+}
+
+.footer-address p {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.footer-col h4 {
+  font-family: var(--font-heading);
+  color: var(--bg-white);
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 16px;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col li {
+  margin-bottom: 9px;
+}
+
+.footer-col a:hover {
+  color: #F87171;
+}
+
+.footer-bottom {
+  padding-top: 24px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: #9AA5B1;
 }

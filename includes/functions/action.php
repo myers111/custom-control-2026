@@ -6,6 +6,12 @@
  * @since 1.0.0
  */
 
+function cc_theme_enqueue_admin_styles() {
+
+    wp_enqueue_style( 'admin', CC_THEME_URI . 'includes/style/admin.css' );
+}
+add_action( 'admin_enqueue_scripts', 'cc_theme_enqueue_admin_styles' );
+
 function cc_theme_enqueue_styles() {
 
     wp_enqueue_style( 'main-styles', get_stylesheet_uri() );
@@ -49,6 +55,7 @@ function cc_theme_setup_features() {
 add_action( 'after_setup_theme', 'cc_theme_setup_features' );
 
 function cc_enqueue_assets() {
+    
     wp_enqueue_style('cc-fonts', 'https://googleapis.com', array(), null);
     wp_enqueue_style('cc-style', get_stylesheet_uri(), array(), '1.0.0');
 }

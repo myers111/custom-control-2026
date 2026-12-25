@@ -1,0 +1,23 @@
+.properties-meta {
+  width: 100%;
+}
+
+td.properties-meta {
+  text-align: center;
+}
+
+table.properties-meta {
+  margin-top: 10px;
+}
+
+table.properties-meta td {
+  padding: 5px;
+}
+
+table.properties-meta td[colspan="2"] {
+  font-weight: bold;
+}
+
+table.properties-meta td.label {
+  padding-right: 15px;
+}

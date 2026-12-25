@@ -24,13 +24,13 @@ add_action('add_meta_boxes', 'cc_add_meta_box');
 // Meta Box HTML Layout
 function cc_render_meta_box( $post ) {
 
-    wp_nonce_field( 'save_secondary_image', 'secondary_image_nonce' );
+    wp_nonce_field( 'save_properties', 'properties_nonce' );
 
     $image_id  = get_post_meta( $post->ID, '_secondary_image_id', true );
     $image_url = $image_id ? wp_get_attachment_image_url( $image_id, 'medium' ) : '';
     $image_title = $image_id ? get_the_title( $image_id ) : '';
     ?>
-    <div id="secondary-image-wrapper" style="width:100%; text-align:center;">
+    <div id="secondary-image-wrapper" class="properties-meta">
         <button type="button" class="button hide-if-no-js" id="set-secondary-image" style="<?php echo $image_url ? 'display:none;' : 'width:100%;'; ?>"
             >Set secondary image
         </button>
@@ -57,28 +57,58 @@ function cc_render_meta_box( $post ) {
         <input type="hidden" id="secondary_image_id" name="secondary_image_id" value="<?php echo esc_attr( $image_id ); ?>" />
     </div>
     <?php
+
+    $cta_message = get_post_meta( $post->ID, '_cta_message_id', true );
+    $cta_button = $cta_message ? get_post_meta( $post->ID, '_cta_button_id', true ) : '';
+    ?>
+    <table class="properties-meta">
+        <tr>
+            <td colspan="2">Contact Us</td>
+        </tr>
+        <tr>
+            <td class="label">Message</td>
+            <td><input name="cta_message" id="cta_message" value="<?php echo esc_attr($cta_message); ?>" /></td>
+        </tr>
+        <tr>
+            <td class="label">Button</td>
+            <td><input name="cta_button" id="cta_button" value="<?php echo esc_attr($cta_button); ?>" /></td>
+        </tr>
+    </table>
+    <?php
 }
 
 // Save the attachment ID when the page is saved
 function cc_save_secondary_image( $post_id ) {
 
-    if ( ! isset( $_POST['secondary_image_nonce'] ) ||
-         ! wp_verify_nonce( $_POST['secondary_image_nonce'], 'save_secondary_image' ) ) {
-        return;
-    }
-
-    if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
-        return;
-    }
-
-    if ( ! current_user_can( 'edit_page', $post_id ) ) {
-        return;
-    }
+    if ( ! isset( $_POST['properties_nonce'] ) || ! wp_verify_nonce( $_POST['properties_nonce'], 'save_properties' ) ) return;
+    if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) return;
+    if ( ! current_user_can( 'edit_page', $post_id ) ) return;
 
     if ( isset( $_POST['secondary_image_id'] ) && ! empty( $_POST['secondary_image_id'] ) ) {
+
         update_post_meta( $post_id, '_secondary_image_id', absint( $_POST['secondary_image_id'] ) );
-    } else {
+    }
+    else {
+
         delete_post_meta( $post_id, '_secondary_image_id' );
+    }
+
+    if (isset($_POST['cta_message'])) {
+
+        update_post_meta($post_id, '_cta_message_id', sanitize_text_field($_POST['cta_message']));
+    }
+    else {
+        
+        delete_post_meta( $post_id, '_cta_message_id' );
+    }
+
+    if (isset($_POST['cta_button'])) {
+
+        update_post_meta($post_id, '_cta_button_id', sanitize_text_field($_POST['cta_button']));
+    }
+    else {
+        
+        delete_post_meta( $post_id, '_cta_button_id' );
     }
 }
 add_action( 'save_post_page', 'cc_save_secondary_image' );

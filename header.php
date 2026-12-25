@@ -27,10 +27,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 <?php wp_body_open(); ?>
 
 	<header class="site-header">
-		<div class="left-box">
-			<a href="<?php echo esc_url( home_url( '/' ) ); ?>">
-				<img src="<?php echo esc_url( get_template_directory_uri() ); ?>/images/logo.png" alt="Home" />
-			</a>
+		<div class="left-box"><?php
+			if (has_custom_logo()) {
+				$custom_logo_id = get_theme_mod('custom_logo');
+				$logo = wp_get_attachment_image_src($custom_logo_id, 'full'); ?>
+				<a href="<?php echo esc_url( home_url( '/' ) ); ?>">
+					<img src="<?php echo esc_url($logo[0]); ?>" title="<?php echo esc_attr(get_bloginfo('name')); ?>" />
+				</a><?php
+			} ?>
 		</div>
 		<div class="right-box">
 			<nav class="theme-navigation-wrapper"> <?php
