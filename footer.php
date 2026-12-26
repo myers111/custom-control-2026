@@ -51,9 +51,9 @@ if ( have_posts() ) {
         </div>
       </div>
       <?php cc_menu_sitemap(); ?>
-      <div class="footer-bottom">
-        &copy; <?php echo date('Y'); ?> Custom Control Mfr. All Rights Reserved.
-      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; <?php echo date('Y'); ?> Custom Control Mfr. All Rights Reserved.
     </div>
   </div>
 </footer>
