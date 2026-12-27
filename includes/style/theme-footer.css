@@ -58,11 +58,15 @@
   margin-bottom: 4px;
 }
 
+.footer-col {
+  padding-left: 2em;
+}
+
 .footer-col h4 {
   font-family: var(--font-heading);
   color: var(--bg-white);
   font-size: 1.1rem;
-  text-transform: uppercase;
+  /*text-transform: uppercase;*/
   letter-spacing: 0.6px;
   margin-bottom: 16px;
 }
@@ -84,4 +88,15 @@
   text-align: center;
   font-size: 0.82rem;
   color: #9AA5B1;
+}
+
+@media (max-width: 960px) {
+
+  .footer-grid {
+    flex-direction: column;
+  }
+
+  .footer-col {
+    padding-left: 0;
+  }
 }

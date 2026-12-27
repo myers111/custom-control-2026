@@ -23,9 +23,9 @@ function cc_menu_sitemap( $location_slug = 'primary-menu' ) {
 
     foreach ( $menu_items as $item ) {
 
-        $items_by_parent[ $item->menu_item_parent ][] = $item->title;
+        $items_by_parent[ $item->menu_item_parent ][] = $item;
     }
-//echo json_encode($items_by_parent);
+
     // Recursive closure to output nested lists
 
     $build_tree = function( $parent_id ) use ( &$build_tree, $items_by_parent ) {
@@ -36,16 +36,20 @@ function cc_menu_sitemap( $location_slug = 'primary-menu' ) {
 
         foreach ( $items_by_parent[ $parent_id ] as $item ) {
 
-            $output .= $item->ID === 0 ? '<div class="footer-col"><h4>' : '<li>';
+            $output .= $parent_id === 0 ? '<div class="footer-col">' : '';
+
+            $output .= $parent_id === 0 ? '<h4>' : '<li>';
             $output .= ( $item->url === '#' ? esc_html( $item->title ) : sprintf( '<a href="%s" class="footer-link">%s</a>', esc_url( $item->url ), esc_html( $item->title ) ) );
-            $output .= $item->ID === 0 ? '</h4>' : '</li>';
+            $output .= $parent_id === 0 ? '</h4>' : '</li>';
 
             // Recursively append any sub-menu items
 
             $output .= $build_tree( $item->ID );
+
+            $output .= $parent_id === 0 ? '</div>' : '';
         }
 
-        $output .= $parent_id === 0 ? '' : '</ul></div>';
+        $output .= $parent_id === 0 ? '' : '</ul>';
 
         return $output;
     };
