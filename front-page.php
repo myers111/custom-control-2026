@@ -17,33 +17,60 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
-get_header(); 
-/*
-if ( have_posts() ) :
-    
-	while ( have_posts() ) : the_post();
+get_header();
 
-        wp_nonce_field('phrase_nonce_action', 'phrase_nonce');
-        $phrase = get_post_meta(get_the_ID(), '_phrase', true);
+$hero_bg = has_post_thumbnail() ? get_the_post_thumbnail_url(get_the_ID(), 'full') : ''; ?>
 
-        $thumbnail = has_post_thumbnail();
+<section class="hero-banner" style="<?php echo $hero_bg ? 'background-image: url(' . esc_url($hero_bg) . ');' : ''; ?>">
+  <div class="container">
+    <div class="hero-content">
+      <h1>Turnkey Industrial Controls, Custom Panels &amp; Modular Power Buildings</h1>
+      <p>From precision PLC/SCADA integration to fully outfitted portable E-Houses with MCCs and switchgear—engineered, built, and tested under one roof.</p>
+      <a href="<?php echo esc_url(home_url('/services/engineering')); ?>" class="btn-primary">Explore Our Capabilities &rarr;</a>
+    </div>
+  </div>
+</section>
 
-        if ( strlen($phrase) > 0 || $thumbnail ) : ?>
+<div class="trust-strip">
+  <div class="container">
+    <span>&#10003; UL 508A / 698A Listed Panel Shop</span>
+    <span>&#10003; Custom E-House &amp; Switchgear Integration</span>
+    <span>&#10003; Multi-Platform PLC &amp; SCADA Programming</span>
+  </div>
+</div>
 
-            <div id="banner" class="banner<?php echo $thumbnail ? " background-image\" style='background-image: url(\"" . get_the_post_thumbnail_url() . "\");'" : "\""; ?>>
-                <?php if ( strlen($phrase) > 0 ) { echo  "<span>" . $phrase . "</span>"; } ?>
-            </div><!-- #banner --><?php
+<section class="section-light">
+  <div class="container">
+    <div class="section-eyebrow">Core Capabilities</div>
+    <h2 class="section-title">Single-Source Automation &amp; Power Distribution</h2>
 
-        endif;
+    <div class="cards-grid-3">
+      <div class="industrial-card">
+        <div>
+          <h3>Custom Control Panels</h3>
+          <p>UL-listed PLC, relay, and VFD enclosures engineered and wired for maximum reliability and clean field maintenance.</p>
+        </div>
+        <a href="<?php echo esc_url(home_url('/services/assembly-packaging')); ?>" class="card-link">View Panel Assembly &rarr;</a>
+      </div>
 
-        $content = get_the_content();
+      <div class="industrial-card">
+        <div>
+          <h3>SCADA &amp; PLC Programming</h3>
+          <p>Custom automation architecture, HMI interfaces, and real-time telemetry across Rockwell, Siemens, Ignition, and AVEVA platforms.</p>
+        </div>
+        <a href="<?php echo esc_url(home_url('/services/programming')); ?>" class="card-link">Explore Programming &rarr;</a>
+      </div>
 
-        if (strlen($content) > 0) echo '<div id="content" class="content">' . $content . '</div>';
+      <div class="industrial-card">
+        <div>
+          <h3>Modular Equipment Centers</h3>
+          <p>Turnkey construction management of portable metal enclosures pre-integrated with MCC lineups, switchgear, and HVAC.</p>
+        </div>
+        <a href="<?php echo esc_url(home_url('/industries/equipment-centers')); ?>" class="card-link">See Equipment Centers &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-        cc_render_page_sections( get_the_ID(), true ); // Render the sections assigned to this page, passing true for the front page flag
+<?php get_footer();
 
-    endwhile;
-
-endif;
-*/
-get_footer();
