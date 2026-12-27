@@ -28,9 +28,8 @@
 }
 
 .footer-grid {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr 1fr 1fr 1fr;
-  gap: 32px;
+  display: flex;
+  flex-direction: row;
   padding-bottom: 44px;
   border-bottom: 1px solid #2D3748;
 }
