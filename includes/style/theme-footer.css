@@ -29,6 +29,7 @@
 
 .footer-grid {
   display: flex;
+  gap: 20px; /* Adds space between columns without affecting equal sizing */
   flex-direction: row;
   padding-bottom: 44px;
   border-bottom: 1px solid #2D3748;
@@ -59,7 +60,9 @@
 }
 
 .footer-col {
-  padding-left: 2em;
+  flex: 1; /* Distributes available space equally (flex: 1 1 0%) */
+  min-width: 0; /* Prevents long text or images from forcing one column wider */
+  box-sizing: border-box; /* Keeps padding and borders inside the equal width */
 }
 
 .footer-col h4 {

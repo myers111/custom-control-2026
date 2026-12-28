@@ -51,13 +51,14 @@ a {
   border-radius: 3px;
 }
 
-
-
-
-
 .btn-primary:hover {
   background-color: var(--accent-red-hover);
 }
+
+
+
+
+
 
 /* Trust Bar */
 .trust-strip {

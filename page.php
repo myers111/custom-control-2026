@@ -62,8 +62,8 @@ while (have_posts()) : the_post();
       </div>
     <?php endif; ?>
   </div>
-</section>
+</section><?php
 
-<?php endwhile;
+endwhile;
 
 get_footer();
