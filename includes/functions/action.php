@@ -138,3 +138,72 @@ add_action( 'admin_head', function () {
         }
     </style>';
 } );
+
+function cc_handle_rfq_submission() {
+
+    $redirect_url = wp_get_referer() ? wp_get_referer() : home_url( '/contact-us' );
+
+    if ( ! isset( $_POST['ccmfr_rfq_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['ccmfr_rfq_nonce'] ) ), 'ccmfr_rfq_action' ) ) {
+
+        wp_safe_redirect( add_query_arg( 'inquiry', 'error', $redirect_url ) );
+
+        exit;
+    }
+
+    $name         = isset( $_POST['rfq_name'] ) ? sanitize_text_field( wp_unslash( $_POST['rfq_name'] ) ) : '';
+    $company      = isset( $_POST['rfq_company'] ) ? sanitize_text_field( wp_unslash( $_POST['rfq_company'] ) ) : '';
+    $email        = isset( $_POST['rfq_email'] ) ? sanitize_email( wp_unslash( $_POST['rfq_email'] ) ) : '';
+    $phone        = isset( $_POST['rfq_phone'] ) ? sanitize_text_field( wp_unslash( $_POST['rfq_phone'] ) ) : '';
+    $project_type = isset( $_POST['rfq_project_type'] ) ? sanitize_text_field( wp_unslash( $_POST['rfq_project_type'] ) ) : '';
+    $message      = isset( $_POST['rfq_message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['rfq_message'] ) ) : '';
+
+    if ( empty( $name ) || empty( $company ) || ! is_email( $email ) || empty( $message ) ) {
+
+        wp_safe_redirect( add_query_arg( 'inquiry', 'error', $redirect_url ) );
+
+        exit;
+    }
+
+    $attachments = array();
+    $uploaded_file = '';
+
+    if ( ! empty( $_FILES['rfq_attachment']['name'] ) ) {
+
+        require_once ABSPATH . 'wp-admin/includes/file.php';
+
+        $upload = wp_handle_upload( $_FILES['rfq_attachment'], array( 'test_form' => false ) );
+
+        if ( isset( $upload['file'] ) && ! isset( $upload['error'] ) ) {
+
+            $uploaded_file = $upload['file'];
+            $attachments[] = $uploaded_file;
+        }
+    }
+
+    $to      = get_option( 'admin_email' );
+    $subject = sprintf( 'New RFQ Inquiry: %s (%s)', $company, $project_type );
+    $body    = "Name: {$name}\n"
+                . "Company: {$company}\n"
+                . "Email: {$email}\n"
+                . "Phone: {$phone}\n"
+                . "Project Scope: {$project_type}\n\n"
+                . "Project Description:\n{$message}\n";
+
+    $headers = array(
+        'Content-Type: text/plain; charset=UTF-8',
+        'Reply-To: ' . $name . ' <' . $email . '>',
+    );
+
+    $sent = wp_mail( $to, $subject, $body, $headers, $attachments );
+
+    if ( ! empty( $uploaded_file ) && file_exists( $uploaded_file ) ) {
+
+        unlink( $uploaded_file );
+    }
+
+    $status = $sent ? 'sent' : 'error';
+
+    wp_safe_redirect( add_query_arg( 'inquiry', $status, $redirect_url ) );
+}
+add_action( 'admin_post_nopriv_cc_handle_rfq_submission', 'cc_handle_rfq_submission' );
+add_action( 'admin_post_cc_handle_rfq_submission', 'cc_handle_rfq_submission' );
