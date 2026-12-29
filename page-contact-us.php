@@ -117,31 +117,24 @@ while ( have_posts() ) : the_post();
       <!-- Right Column: Headquarters Info, Hours & Map -->
       <div class="contact-sidebar">
         <div class="info-card">
-          <h4>Overland Park Headquarters</h4>
-          <p><strong>Custom Control MFR</strong></p>
-          <p>Overland Park, KS 66210</p>
-          <p class="info-item"><strong>Phone:</strong> <a href="tel:+18009959999">+1 (800) 995-9999</a></p>
+          <h4>Overland Park Office</h4>
+          <p><strong>Custom Control Mfr.</strong></p>
+          <p>11200 W. 93rd Street</p>
+          <p>Overland Park, KS 66214</p>
+          <p class="info-item"><strong>Phone:</strong> <a href="tel:+19137220343">+1 (913) 722-0343</a></p>
           <p class="info-item"><strong>Email:</strong> <a href="mailto:sales@customcontrolmfr.com">sales@customcontrolmfr.com</a></p>
           <p class="info-item"><strong>Certifications:</strong> UL 508A &amp; UL 698A Listed Panel Shop</p>
         </div>
 
         <div class="info-card">
-          <h4>Business &amp; Shop Hours</h4>
-          <p><strong>Monday – Friday:</strong> 7:00 AM – 5:00 PM CST</p>
-          <p><strong>Saturday – Sunday:</strong> Closed (Scheduled Field Commissioning Available)</p>
+          <h4>Office Hours</h4>
+          <p><strong>Monday – Friday:</strong> 8:00 AM – 5:00 PM CST</p>
+          <h4>Shop Hours</h4>
+          <p><strong>Monday – Friday:</strong> 7:00 AM – 4:30 PM CST</p>
         </div>
 
         <div class="map-card">
-          <iframe
-            title="Custom Control MFR Location - Overland Park, KS"
-            src="https://google.com"
-            width="100%"
-            height="230"
-            style="border:0; display:block;"
-            allowfullscreen=""
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade">
-          </iframe>
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3712.3574001217307!2d-94.71781492406024!3d38.96090917171069!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x87c0eb45d10c903b%3A0x9712cc69126ec0fe!2s11200%20W%2093rd%20St%2C%20Overland%20Park%2C%20KS%2066214!5e1!3m2!1sen!2sus!4v1795747018213!5m2!1sen!2sus" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
         </div>
       </div>
     </div>
