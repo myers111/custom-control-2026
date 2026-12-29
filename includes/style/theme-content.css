@@ -52,3 +52,112 @@
   color: #E4E7EB;
   margin-bottom: 28px;
 }
+
+/* Trust Bar */
+.trust-strip {
+  background-color: var(--bg-charcoal-dark);
+  color: #E4E7EB;
+  padding: 14px 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-bottom: 2px solid var(--accent-red);
+}
+
+.trust-strip .container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* Sections & Cards */
+.section-light {
+  padding: 72px 0;
+  background-color: var(--bg-light);
+}
+
+.section-dark {
+  padding: 72px 0;
+  background-color: var(--bg-charcoal);
+  color: var(--text-light);
+}
+
+.section-eyebrow {
+  color: var(--accent-red);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+/* Split Overview Section (Text + Secondary Image) */
+.split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.secondary-image-box img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  border: 1px solid var(--border-subtle);
+}
+
+/* 3-Column Solution / Pillar Cards */
+.cards-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 36px;
+}
+
+.industrial-card {
+  background-color: var(--bg-white);
+  border-top: 4px solid var(--accent-red);
+  border-radius: 3px;
+  padding: 30px 26px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.industrial-card h3 {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--text-dark);
+}
+
+.industrial-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+}
+
+.card-link {
+  color: var(--accent-red);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 960px) {
+
+  .hero-content h1 {
+    font-size: 2.25rem;
+  }
+}

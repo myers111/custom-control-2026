@@ -25,7 +25,7 @@ $hero_bg = has_post_thumbnail() ? get_the_post_thumbnail_url(get_the_ID(), 'full
   <div class="container">
     <div class="hero-content">
       <h1>Turnkey Industrial Controls, Custom Panels &amp; Modular Power Buildings</h1>
-      <p>From precision PLC/SCADA integration to fully outfitted portable E-Houses with MCCs and switchgear—engineered, built, and tested under one roof.</p>
+      <p>From precision PLC/SCADA integration to fully outfitted portable E-Houses with MCCs and switchgear—engineered, built, and tested.</p>
       <a href="<?php echo esc_url(home_url('/services/engineering')); ?>" class="btn-primary">Explore Our Capabilities &rarr;</a>
     </div>
   </div>
@@ -56,7 +56,7 @@ $hero_bg = has_post_thumbnail() ? get_the_post_thumbnail_url(get_the_ID(), 'full
       <div class="industrial-card">
         <div>
           <h3>SCADA &amp; PLC Programming</h3>
-          <p>Custom automation architecture, HMI interfaces, and real-time telemetry across Rockwell, Siemens, Ignition, and AVEVA platforms.</p>
+          <p>Custom automation architecture, HMI interfaces, and real-time telemetry across Rockwell, Schneider, Ignition, and AVEVA platforms.</p>
         </div>
         <a href="<?php echo esc_url(home_url('/services/programming')); ?>" class="card-link">Explore Programming &rarr;</a>
       </div>
