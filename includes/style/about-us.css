@@ -1,0 +1,49 @@
+
+/* About Us Checklist & Content */
+.lead-paragraph {
+  color: var(--text-muted);
+  font-size: 1.02rem;
+  margin-bottom: 24px;
+}
+
+.feature-checklist {
+  list-style: none;
+  margin-top: 20px;
+}
+
+.feature-checklist li {
+  position: relative;
+  padding-left: 28px;
+  margin-bottom: 18px;
+}
+
+.feature-checklist li::before {
+  content: '\2713';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accent-red);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.feature-checklist strong {
+  display: block;
+  color: var(--text-dark);
+  font-size: 1rem;
+  margin-bottom: 2px;
+}
+
+.feature-checklist span {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.image-placeholder-box {
+  background-color: var(--bg-white);
+  border: 2px dashed var(--border-subtle);
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--text-muted);
+  border-radius: 4px;
+}

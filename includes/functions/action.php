@@ -22,6 +22,8 @@ function cc_theme_enqueue_styles() {
 
     wp_enqueue_style( 'front-page', CC_THEME_URI . 'includes/style/front-page.css' );
     wp_enqueue_style( 'page', CC_THEME_URI . 'includes/style/page.css' );
+    wp_enqueue_style( 'page', CC_THEME_URI . 'includes/style/contact-us.css' );
+    wp_enqueue_style( 'page', CC_THEME_URI . 'includes/style/about-us.css' );
 }
 add_action( 'wp_enqueue_scripts', 'cc_theme_enqueue_styles' );
 
@@ -150,12 +152,12 @@ function cc_handle_rfq_submission() {
         exit;
     }
 
-    $name         = isset( $_POST['rfq_name'] ) ? sanitize_text_field( wp_unslash( $_POST['rfq_name'] ) ) : '';
-    $company      = isset( $_POST['rfq_company'] ) ? sanitize_text_field( wp_unslash( $_POST['rfq_company'] ) ) : '';
-    $email        = isset( $_POST['rfq_email'] ) ? sanitize_email( wp_unslash( $_POST['rfq_email'] ) ) : '';
-    $phone        = isset( $_POST['rfq_phone'] ) ? sanitize_text_field( wp_unslash( $_POST['rfq_phone'] ) ) : '';
+    $name = isset( $_POST['rfq_name'] ) ? sanitize_text_field( wp_unslash( $_POST['rfq_name'] ) ) : '';
+    $company = isset( $_POST['rfq_company'] ) ? sanitize_text_field( wp_unslash( $_POST['rfq_company'] ) ) : '';
+    $email = isset( $_POST['rfq_email'] ) ? sanitize_email( wp_unslash( $_POST['rfq_email'] ) ) : '';
+    $phone = isset( $_POST['rfq_phone'] ) ? sanitize_text_field( wp_unslash( $_POST['rfq_phone'] ) ) : '';
     $project_type = isset( $_POST['rfq_project_type'] ) ? sanitize_text_field( wp_unslash( $_POST['rfq_project_type'] ) ) : '';
-    $message      = isset( $_POST['rfq_message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['rfq_message'] ) ) : '';
+    $message = isset( $_POST['rfq_message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['rfq_message'] ) ) : '';
 
     if ( empty( $name ) || empty( $company ) || ! is_email( $email ) || empty( $message ) ) {
 
@@ -180,14 +182,9 @@ function cc_handle_rfq_submission() {
         }
     }
 
-    $to      = get_option( 'admin_email' );
+    $to = get_option( 'admin_email' );
     $subject = sprintf( 'New RFQ Inquiry: %s (%s)', $company, $project_type );
-    $body    = "Name: {$name}\n"
-                . "Company: {$company}\n"
-                . "Email: {$email}\n"
-                . "Phone: {$phone}\n"
-                . "Project Scope: {$project_type}\n\n"
-                . "Project Description:\n{$message}\n";
+    $body = "Name: {$name}\n" . "Company: {$company}\n" . "Email: {$email}\n" . "Phone: {$phone}\n" . "Project Scope: {$project_type}\n\n" . "Project Description:\n{$message}\n";
 
     $headers = array(
         'Content-Type: text/plain; charset=UTF-8',
@@ -208,10 +205,8 @@ function cc_handle_rfq_submission() {
 add_action( 'admin_post_nopriv_cc_handle_rfq_submission', 'cc_handle_rfq_submission' );
 add_action( 'admin_post_cc_handle_rfq_submission', 'cc_handle_rfq_submission' );
 
-
-
-
 /* Customizer Settings for Homepage Card & Sector Page Links */
+
 if ( ! function_exists( 'ccmfr_customize_register' ) ) {
     function ccmfr_customize_register( $wp_customize ) {
         $wp_customize->add_section( 'ccmfr_homepage_links', array(
