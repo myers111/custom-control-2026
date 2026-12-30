@@ -16,14 +16,13 @@ function cc_theme_enqueue_styles() {
 
     wp_enqueue_style( 'main-styles', get_stylesheet_uri() );
 
-    wp_enqueue_style( 'theme', CC_THEME_URI . 'includes/style/theme.css' );
-    wp_enqueue_style( 'theme-header', CC_THEME_URI . 'includes/style/theme-header.css' );
-    wp_enqueue_style( 'theme-content', CC_THEME_URI . 'includes/style/theme-content.css' );
-    wp_enqueue_style( 'theme-footer', CC_THEME_URI . 'includes/style/theme-footer.css' );
-/*    wp_enqueue_style( 'content', CC_THEME_URI . 'includes/style/content.css' );
-    wp_enqueue_style( 'responsive-theme', CC_THEME_URI . 'includes/style/responsive-theme.css' );
-    wp_enqueue_style( 'responsive-content', CC_THEME_URI . 'includes/style/responsive-content.css' );
-*/}
+    wp_enqueue_style( 'global', CC_THEME_URI . 'includes/style/global.css' );
+    wp_enqueue_style( 'header', CC_THEME_URI . 'includes/style/header.css' );
+    wp_enqueue_style( 'footer', CC_THEME_URI . 'includes/style/footer.css' );
+
+    wp_enqueue_style( 'front-page', CC_THEME_URI . 'includes/style/front-page.css' );
+    wp_enqueue_style( 'page', CC_THEME_URI . 'includes/style/page.css' );
+}
 add_action( 'wp_enqueue_scripts', 'cc_theme_enqueue_styles' );
 
 function cc_theme_setup() {
@@ -208,3 +207,60 @@ function cc_handle_rfq_submission() {
 }
 add_action( 'admin_post_nopriv_cc_handle_rfq_submission', 'cc_handle_rfq_submission' );
 add_action( 'admin_post_cc_handle_rfq_submission', 'cc_handle_rfq_submission' );
+
+
+
+
+/* Customizer Settings for Homepage Card & Sector Page Links */
+if ( ! function_exists( 'ccmfr_customize_register' ) ) {
+    function ccmfr_customize_register( $wp_customize ) {
+        $wp_customize->add_section( 'ccmfr_homepage_links', array(
+            'title'       => __( 'Homepage Card & Sector Links', 'custom-control-mfr' ),
+            'description' => __( 'Choose which WordPress page each homepage card and sector tile links to. Leave unselected to use the default slug.', 'custom-control-mfr' ),
+            'priority'    => 130,
+        ) );
+
+        $link_fields = array(
+            'ccmfr_link_hero_cta'         => 'Hero Button (Explore Capabilities)',
+            'ccmfr_link_cap_panels'       => 'Capability 1: Custom Control Panels',
+            'ccmfr_link_cap_scada'        => 'Capability 2: SCADA & PLC Programming',
+            'ccmfr_link_cap_ecenters'     => 'Capability 3: Modular Equipment Centers',
+            'ccmfr_link_ind_aviation'     => 'Industry: Aviation Fueling',
+            'ccmfr_link_ind_ecenters'     => 'Industry: Equipment Centers',
+            'ccmfr_link_ind_food'         => 'Industry: Food Processing',
+            'ccmfr_link_ind_gas'          => 'Industry: Natural Gas',
+            'ccmfr_link_ind_microgrid'    => 'Industry: Microgrid',
+            'ccmfr_link_ind_power'        => 'Industry: Power',
+            'ccmfr_link_srv_engineering'  => 'Service: Engineering',
+            'ccmfr_link_srv_programming'  => 'Service: Programming',
+            'ccmfr_link_srv_assembly'     => 'Service: Assembly & Packaging',
+            'ccmfr_link_srv_network'      => 'Service: Network Design',
+            'ccmfr_link_srv_admin'        => 'Service: Project Administration',
+            'ccmfr_link_srv_commissioning'=> 'Service: Field Commissioning',
+        );
+
+        foreach ( $link_fields as $setting_id => $label ) {
+            $wp_customize->add_setting( $setting_id, array(
+                'default'           => 0,
+                'sanitize_callback' => 'absint',
+            ) );
+
+            $wp_customize->add_control( $setting_id, array(
+                'label'   => __( $label, 'custom-control-mfr' ),
+                'section' => 'ccmfr_homepage_links',
+                'type'    => 'dropdown-pages',
+            ) );
+        }
+    }
+    add_action( 'customize_register', 'ccmfr_customize_register' );
+}
+
+if ( ! function_exists( 'ccmfr_get_homepage_link' ) ) {
+    function ccmfr_get_homepage_link( $setting_id, $default_path ) {
+        $page_id = absint( get_theme_mod( $setting_id, 0 ) );
+        if ( $page_id > 0 && get_post_status( $page_id ) === 'publish' ) {
+            return get_permalink( $page_id );
+        }
+        return home_url( $default_path );
+    }
+}

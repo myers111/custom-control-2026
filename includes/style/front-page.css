@@ -1,0 +1,63 @@
+/* Proven Engineering Across Critical Sectors (Homepage Dark Grid) */
+.section-eyebrow-light {
+  color: #F87171;
+}
+
+.services-grid-label {
+  margin-top: 40px;
+}
+
+.sectors-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.sector-tile {
+  background-color: #262E37;
+  border: 1px solid #36414D;
+  border-radius: 4px;
+  padding: 18px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--bg-white);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.98rem;
+  line-height: 1.25;
+  transition: all 0.2s ease;
+}
+
+.sector-tile:hover {
+  background-color: #2E3843;
+  border-color: var(--accent-red);
+  transform: translateY(-2px);
+}
+
+.sector-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: #F87171;
+}
+
+@media (max-width: 1100px) {
+  .sectors-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .sectors-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 960px) {
+  .contact-grid,
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
