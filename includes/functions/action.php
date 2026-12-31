@@ -22,8 +22,8 @@ function cc_theme_enqueue_styles() {
 
     wp_enqueue_style( 'front-page', CC_THEME_URI . 'includes/style/front-page.css' );
     wp_enqueue_style( 'page', CC_THEME_URI . 'includes/style/page.css' );
-    wp_enqueue_style( 'page', CC_THEME_URI . 'includes/style/contact-us.css' );
-    wp_enqueue_style( 'page', CC_THEME_URI . 'includes/style/about-us.css' );
+    wp_enqueue_style( 'contact-us', CC_THEME_URI . 'includes/style/contact-us.css' );
+    wp_enqueue_style( 'about-us', CC_THEME_URI . 'includes/style/about-us.css' );
 }
 add_action( 'wp_enqueue_scripts', 'cc_theme_enqueue_styles' );
 
@@ -257,5 +257,92 @@ if ( ! function_exists( 'ccmfr_get_homepage_link' ) ) {
             return get_permalink( $page_id );
         }
         return home_url( $default_path );
+    }
+}
+
+/* Pull Child Items Dynamically from Primary Menu */
+if ( ! function_exists( 'cc_get_submenu_items' ) ) {
+    function cc_get_submenu_items( $parent_title, $location = 'primary-menu' ) {
+
+        $locations = get_nav_menu_locations();
+        if ( empty( $locations[ $location ] ) ) {
+            return array();
+        }
+
+        $menu_items = wp_get_nav_menu_items( $locations[ $location ] );
+        if ( ! $menu_items ) {
+            return array();
+        }
+
+        $parent_id = 0;
+        foreach ( $menu_items as $item ) {
+            if ( (int) $item->menu_item_parent === 0 && strcasecmp( trim( $item->title ), trim( $parent_title ) ) === 0 ) {
+                $parent_id = (int) $item->ID;
+                break;
+            }
+        }
+
+        if ( ! $parent_id ) {
+            return array();
+        }
+
+        $children = array();
+        foreach ( $menu_items as $item ) {
+            if ( (int) $item->menu_item_parent === $parent_id ) {
+                $children[] = array(
+                    'title' => $item->title,
+                    'url'   => $item->url,
+                );
+            }
+        }
+
+        return $children;
+    }
+}
+
+/* Match Inline SVG Icons to Dynamic Menu Titles */
+if ( ! function_exists( 'cc_get_sector_icon' ) ) {
+    function cc_get_sector_icon( $title ) {
+        $key = strtolower( $title );
+
+        if ( strpos( $key, 'aviation' ) !== false ) {
+            return '<svg class="sector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>';
+        }
+        if ( strpos( $key, 'equipment' ) !== false ) {
+            return '<svg class="sector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M9 4v16M15 4v16M3 10h18"/></svg>';
+        }
+        if ( strpos( $key, 'food' ) !== false ) {
+            return '<svg class="sector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20h16M6 20V9l6-4 6 4v11M10 14h4v6h-4z"/></svg>';
+        }
+        if ( strpos( $key, 'gas' ) !== false ) {
+            return '<svg class="sector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2c2.5 3.5 6 6.8 6 11a6 6 0 1 1-12 0c0-4.2 3.5-7.5 6-11z"/></svg>';
+        }
+        if ( strpos( $key, 'microgrid' ) !== false ) {
+            return '<svg class="sector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6M5.6 5.6l4.3 4.3M14.1 14.1l4.3 4.3M18.4 5.6l-4.3 4.3M9.9 14.1l-4.3 4.3"/></svg>';
+        }
+        if ( strpos( $key, 'power' ) !== false ) {
+            return '<svg class="sector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>';
+        }
+        if ( strpos( $key, 'engineering' ) !== false ) {
+            return '<svg class="sector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>';
+        }
+        if ( strpos( $key, 'program' ) !== false ) {
+            return '<svg class="sector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M8 9l-2 2 2 2M16 9l2 2-2 2"/></svg>';
+        }
+        if ( strpos( $key, 'assembly' ) !== false || strpos( $key, 'packag' ) !== false ) {
+            return '<svg class="sector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M8 6h8M8 10h8M8 14h4"/></svg>';
+        }
+        if ( strpos( $key, 'network' ) !== false ) {
+            return '<svg class="sector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-5h14v5"/></svg>';
+        }
+        if ( strpos( $key, 'admin' ) !== false || strpos( $key, 'project' ) !== false ) {
+            return '<svg class="sector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h6"/></svg>';
+        }
+        if ( strpos( $key, 'commission' ) !== false || strpos( $key, 'field' ) !== false ) {
+            return '<svg class="sector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>';
+        }
+
+        // Default icon for any new menu items added later
+        return '<svg class="sector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 12h6M12 9v6"/></svg>';
     }
 }
