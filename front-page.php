@@ -35,7 +35,7 @@ $hero_bg = has_post_thumbnail() ? get_the_post_thumbnail_url( get_the_ID(), 'ful
 <!-- Trust Strip -->
 <div class="trust-strip">
   <div class="container">
-    <span>&#10003; UL 508A / 698A Listed Panel Shop</span>
+    <span>&#10003; UL 508A Listed Panel Shop</span>
     <span>&#10003; Custom E-House &amp; Switchgear Integration</span>
     <span>&#10003; Multi-Platform PLC &amp; SCADA Programming</span>
   </div>

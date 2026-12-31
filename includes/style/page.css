@@ -19,6 +19,11 @@
   background: linear-gradient(90deg, rgba(21, 25, 30, 0.92) 0%, rgba(30, 36, 43, 0.78) 52%, rgba(30, 36, 43, 0.25) 100%);
 }
 
+/* Align hero-content to the left side of the 1240px site container */
+.hero-banner .container {
+  width: 100%;
+}
+
 .hero-content {
   position: relative;
   z-index: 2;
@@ -159,5 +164,12 @@
 
   .hero-content h1 {
     font-size: 2.25rem;
+  }
+}
+
+@media (max-width: 960px) {
+  .contact-grid,
+  .form-row-2 {
+    grid-template-columns: 1fr;
   }
 }
