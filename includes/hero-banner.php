@@ -17,10 +17,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
-$post_id = get_the_ID();
+//$post_id = get_the_ID();
 
-$hero_bg = has_post_thumbnail() ? get_the_post_thumbnail_url($post_id, 'full') : '';
-$parent_id = wp_get_post_parent_id($post_id);
+$hero_bg = has_post_thumbnail() ? get_the_post_thumbnail_url(get_the_ID(), 'full') : '';
+$parent_id = wp_get_post_parent_id(get_the_ID());
 
 //$replace_map = ['-' => ' ', '_' => ' '];
 
