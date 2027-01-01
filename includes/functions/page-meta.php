@@ -30,7 +30,7 @@ function cc_render_meta_box( $post ) {
     $image_url = $image_id ? wp_get_attachment_image_url( $image_id, 'medium' ) : '';
     $image_title = $image_id ? get_the_title( $image_id ) : '';
     ?>
-    <div id="secondary-image-wrapper" class="properties-meta">
+    <div id="secondary-image-wrapper" class="cc-properties-meta">
         <button type="button" class="button hide-if-no-js" id="set-secondary-image" style="<?php echo $image_url ? 'display:none;' : 'width:100%;'; ?>"
             >Set secondary image
         </button>
@@ -55,30 +55,175 @@ function cc_render_meta_box( $post ) {
         </div>
 
         <input type="hidden" id="secondary_image_id" name="secondary_image_id" value="<?php echo esc_attr( $image_id ); ?>" />
-    </div>
-    <?php
+    </div><?php
 
-    $cta_message = get_post_meta( $post->ID, '_cta_message_id', true );
-    $cta_button = $cta_message ? get_post_meta( $post->ID, '_cta_button_id', true ) : '';
-    ?>
-    <table class="properties-meta">
-        <tr>
-            <td colspan="2">Contact Us</td>
-        </tr>
-        <tr>
-            <td class="label">Message</td>
-            <td><input name="cta_message" id="cta_message" value="<?php echo esc_attr($cta_message); ?>" /></td>
-        </tr>
-        <tr>
-            <td class="label">Button</td>
-            <td><input name="cta_button" id="cta_button" value="<?php echo esc_attr($cta_button); ?>" /></td>
-        </tr>
-    </table>
-    <?php
+    $fields = array(
+        array(
+            'name'        => 'cta_message',
+            'meta_key'    => '_cta_message',
+            'label'       => 'Message',
+            'placeholder' => 'None',
+            'type'        => 'textarea',
+            'value'       => get_post_meta( $post->ID, '_cta_message', true ),
+        ),
+        array(
+            'name'        => 'cta_button',
+            'meta_key'    => '_cta_button',
+            'label'       => 'Button Text',
+            'placeholder' => 'None',
+            'type'        => 'text',
+            'value'       => get_post_meta( $post->ID, '_cta_button', true ),
+        ),
+    ); ?>
+
+    <span class="cc-meta-heading">Contact Us</span>
+    <div class="cc-meta-table">
+        <?php foreach ( $fields as $field ) :
+            $display_text = ! empty( $field['value'] ) ? $field['value'] : $field['placeholder']; ?>
+            <div class="cc-meta-row" data-cc-popover-wrapper data-placeholder="<?php echo esc_attr( $field['placeholder'] ); ?>">
+                <span class="cc-meta-label"><?php echo esc_html( $field['label'] ); ?></span>
+                <button type="button" class="cc-popover-trigger" aria-expanded="false">
+                    <span class="cc-trigger-text"><?php echo esc_html( $display_text ); ?></span>
+                    <span class="cc-edit-icon" aria-hidden="true">
+                        <svg xmlns="http://w3.org" viewBox="0 0 24 24" width="24" height="24" focusable="false">
+                            <path d="m19 7-3-3-8.5 8.5-1 4 4-1L19 7Zm-7 11.5H5V20h7v-1.5Z"></path>
+                        </svg>
+                    </span>
+                </button>
+
+                <div class="cc-popover-box" hidden>
+                    <div class="cc-popover-header">
+                        <strong><?php echo esc_html( $field['label'] ); ?></strong>
+                        <button type="button" class="cc-popover-close" aria-label="Close">
+                            <span class="dashicons dashicons-no-alt"></span>
+                        </button>
+                    </div>
+
+                    <?php if ( 'textarea' === $field['type'] ) : ?>
+                        <textarea
+                            name="<?php echo esc_attr( $field['name'] ); ?>"
+                            rows="4"
+                            class="widefat cc-popover-input"
+                            placeholder="<?php echo esc_attr( $field['placeholder'] ); ?>"
+                        ><?php echo esc_textarea( $field['value'] ); ?></textarea>
+                    <?php else : ?>
+                        <input
+                            type="text"
+                            name="<?php echo esc_attr( $field['name'] ); ?>"
+                            value="<?php echo esc_attr( $field['value'] ); ?>"
+                            class="widefat cc-popover-input"
+                            placeholder="<?php echo esc_attr( $field['placeholder'] ); ?>"
+                        />
+                    <?php endif; ?>
+                </div>
+            </div>
+        <?php endforeach; ?>
+    </div>
+
+    <script>
+    (function() {
+        var wrappers = document.querySelectorAll('[data-cc-popover-wrapper]');
+
+        function closeAllPopovers(exceptWrapper) {
+            wrappers.forEach(function(item) {
+                if (item === exceptWrapper) return;
+                var box = item.querySelector('.cc-popover-box');
+                var btn = item.querySelector('.cc-popover-trigger');
+                if (box && !box.hidden) {
+                    box.hidden = true;
+                    btn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+
+        wrappers.forEach(function(wrapper) {
+            var trigger = wrapper.querySelector('.cc-popover-trigger');
+            var triggerText = wrapper.querySelector('.cc-trigger-text');
+            var popover = wrapper.querySelector('.cc-popover-box');
+            var closeBtn = wrapper.querySelector('.cc-popover-close');
+            var input = wrapper.querySelector('.cc-popover-input');
+            var placeholder = wrapper.getAttribute('data-placeholder');
+
+            function openPopover() {
+                closeAllPopovers(wrapper);
+
+                var rowRect = wrapper.getBoundingClientRect();
+                var sidebar = wrapper.closest('.interface-interface-skeleton__sidebar, #postbox-container-1, .postbox');
+                var anchorLeft = sidebar ? sidebar.getBoundingClientRect().left : rowRect.left;
+                var popWidth = 280;
+                var gap = 16;
+
+                var left = anchorLeft - popWidth - gap;
+                var top = rowRect.top - 12;
+
+                if (left < 16) {
+                    left = Math.max(16, window.innerWidth - popWidth - 16);
+                    top = rowRect.bottom + 6;
+                }
+
+                popover.style.top = Math.max(40, top) + 'px';
+                popover.style.left = left + 'px';
+                popover.hidden = false;
+                trigger.setAttribute('aria-expanded', 'true');
+                input.focus();
+            }
+
+            function closePopover() {
+                popover.hidden = true;
+                trigger.setAttribute('aria-expanded', 'false');
+            }
+
+            wrapper.addEventListener('click', function(e) {
+                if (popover.contains(e.target)) return;
+                e.stopPropagation();
+                if (popover.hidden) {
+                    openPopover();
+                } else {
+                    closePopover();
+                }
+            });
+
+            closeBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                closePopover();
+            });
+
+            input.addEventListener('input', function() {
+                var val = input.value.trim();
+                triggerText.textContent = val ? val : placeholder;
+            });
+
+            if (input.tagName === 'INPUT') {
+                input.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        closePopover();
+                    }
+                });
+            }
+
+            document.addEventListener('click', function(e) {
+                if (!popover.hidden && !wrapper.contains(e.target)) {
+                    closePopover();
+                }
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && !popover.hidden) {
+                    closePopover();
+                }
+            });
+        });
+
+        window.addEventListener('resize', function() {
+            closeAllPopovers(null);
+        });
+    })();
+    </script><?php
 }
 
 // Save the attachment ID when the page is saved
-function cc_save_secondary_image( $post_id ) {
+function cc_save_page_meta( $post_id ) {
 
     if ( ! isset( $_POST['properties_nonce'] ) || ! wp_verify_nonce( $_POST['properties_nonce'], 'save_properties' ) ) return;
     if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) return;
@@ -95,23 +240,23 @@ function cc_save_secondary_image( $post_id ) {
 
     if (isset($_POST['cta_message'])) {
 
-        update_post_meta($post_id, '_cta_message_id', sanitize_text_field($_POST['cta_message']));
+        update_post_meta( $post_id, '_cta_message', sanitize_textarea_field( wp_unslash( $_POST['cta_message'] ) ) );
     }
     else {
         
-        delete_post_meta( $post_id, '_cta_message_id' );
+        delete_post_meta( $post_id, '_cta_message' );
     }
 
     if (isset($_POST['cta_button'])) {
 
-        update_post_meta($post_id, '_cta_button_id', sanitize_text_field($_POST['cta_button']));
+        update_post_meta( $post_id, '_cta_button', sanitize_text_field( wp_unslash( $_POST['cta_button'] ) ) );
     }
     else {
         
-        delete_post_meta( $post_id, '_cta_button_id' );
+        delete_post_meta( $post_id, '_cta_button' );
     }
 }
-add_action( 'save_post_page', 'cc_save_secondary_image' );
+add_action( 'save_post_page', 'cc_save_page_meta' );
 
 // Enqueue WP Media scripts and handle the modal interaction
 function cc_secondary_image_scripts( $hook ) {

@@ -6,13 +6,13 @@
  * @since 1.0.0
  */
 
-function cc_theme_enqueue_admin_styles() {
+function cc_admin_enqueue_styles() {
 
     wp_enqueue_style( 'admin', CC_THEME_URI . 'includes/style/admin.css' );
 }
-add_action( 'admin_enqueue_scripts', 'cc_theme_enqueue_admin_styles' );
+add_action( 'admin_enqueue_scripts', 'cc_admin_enqueue_styles' );
 
-function cc_theme_enqueue_styles() {
+function cc_enqueue_styles() {
 
     wp_enqueue_style( 'main-styles', get_stylesheet_uri() );
 
@@ -25,7 +25,14 @@ function cc_theme_enqueue_styles() {
     wp_enqueue_style( 'contact-us', CC_THEME_URI . 'includes/style/contact-us.css' );
     wp_enqueue_style( 'about-us', CC_THEME_URI . 'includes/style/about-us.css' );
 }
-add_action( 'wp_enqueue_scripts', 'cc_theme_enqueue_styles' );
+add_action( 'wp_enqueue_scripts', 'cc_enqueue_styles' );
+
+function cc_enqueue_assets() {
+    
+    wp_enqueue_style('cc-fonts', 'https://googleapis.com', array(), null);
+    wp_enqueue_style('cc-style', get_stylesheet_uri(), array(), '1.0.0');
+}
+add_action('wp_enqueue_scripts', 'cc_enqueue_assets');
 
 function cc_theme_setup() {
 
@@ -55,13 +62,6 @@ function cc_theme_setup_features() {
     add_editor_style( 'style-editor.css' ); 
 }
 add_action( 'after_setup_theme', 'cc_theme_setup_features' );
-
-function cc_enqueue_assets() {
-    
-    wp_enqueue_style('cc-fonts', 'https://googleapis.com', array(), null);
-    wp_enqueue_style('cc-style', get_stylesheet_uri(), array(), '1.0.0');
-}
-add_action('wp_enqueue_scripts', 'cc_enqueue_assets');
 
 function cc_create_section_post_type() {
     

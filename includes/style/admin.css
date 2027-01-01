@@ -1,23 +1,135 @@
-.properties-meta {
+.cc-properties-meta {
   width: 100%;
 }
 
-td.properties-meta {
-  text-align: center;
+.cc-meta-heading {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1d2327;
+    margin-top: 16px;
+    margin-bottom: 6px;
 }
 
-table.properties-meta {
-  margin-top: 10px;
+.cc-meta-table {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 2px;
 }
 
-table.properties-meta td {
-  padding: 5px;
+.cc-meta-row {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+    padding: 6px 4px;
+    margin: 0 -4px;
+    border-radius: 2px;
+    cursor: pointer;
 }
 
-table.properties-meta td[colspan="2"] {
-  font-weight: bold;
+.cc-meta-row:hover {
+    color: #2271b1 !important;
 }
 
-table.properties-meta td.label {
-  padding-right: 15px;
+.cc-meta-label {
+    color: #646970;
+    white-space: nowrap;
+    transition: color 0.15s ease-in-out;
+}
+
+.cc-popover-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    text-align: left;
+    text-decoration: none;
+    color: #1d2327;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: color 0.15s ease-in-out;
+}
+
+/* Turn both the label and value blue on row hover, focus, or while open */
+.cc-meta-row:hover .cc-meta-label,
+.cc-meta-row:hover .cc-popover-trigger,
+.cc-meta-row:focus-within .cc-meta-label,
+.cc-popover-trigger:focus,
+.cc-popover-trigger[aria-expanded="true"] {
+    color: #2271b1;
+}
+
+.cc-trigger-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #646970;
+    font-weight: bold;
+}
+
+.cc-edit-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    color: #2271b1;
+    fill: currentColor;
+    opacity: 0;
+    transition: opacity 0.15s ease-in-out;
+}
+
+.cc-meta-row:hover .cc-edit-icon,
+.cc-popover-trigger:focus .cc-edit-icon,
+.cc-popover-trigger[aria-expanded="true"] .cc-edit-icon {
+    opacity: 1;
+}
+
+.cc-popover-box {
+    position: fixed;
+    z-index: 100000;
+    width: 280px;
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 2px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    padding: 14px;
+    box-sizing: border-box;
+    cursor: default;
+}
+
+.cc-popover-box[hidden] {
+    display: none;
+}
+
+.cc-popover-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.cc-popover-header strong {
+    font-size: 13px;
+    color: #1d2327;
+}
+
+.cc-popover-close {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    color: #646970;
+    line-height: 1;
+}
+
+.cc-popover-close:hover {
+    color: #1d2327;
 }
