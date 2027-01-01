@@ -165,11 +165,53 @@
   .hero-content h1 {
     font-size: 2.25rem;
   }
-}
 
-@media (max-width: 960px) {
   .contact-grid,
   .form-row-2 {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .hero-banner {
+    padding: 56px 0;
+    min-height: 360px;
+  }
+
+  .hero-content h1 {
+    font-size: 1.85rem;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+  }
+
+  .section-light,
+  .section-dark {
+    padding: 48px 0;
+  }
+
+  .section-title {
+    font-size: 1.75rem;
+  }
+
+  .trust-strip .container {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .sectors-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form-card,
+  .info-card {
+    padding: 22px 18px;
+  }
+
+  .cta-strip-inner {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

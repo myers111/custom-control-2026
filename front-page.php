@@ -29,7 +29,9 @@ $service_items  = cc_get_submenu_items( 'Services' );
   <div class="container">
     <div class="hero-content">
       <h1>Turnkey Industrial Controls, Custom Panels &amp; Modular Power Buildings</h1>
-      <p>From precision PLC/SCADA integration to fully outfitted portable E-Houses with MCCs and switchgear—engineered, built, and tested under one roof.</p>
+      <?php if (has_excerpt()) : ?>
+        <p><?php echo esc_html(get_the_excerpt()); ?></p>
+      <?php endif; ?>
       <a href="<?php echo esc_url( home_url( '/services/engineering' ) ); ?>" class="btn-primary">Explore Our Capabilities &rarr;</a>
     </div>
   </div>
@@ -54,7 +56,7 @@ $service_items  = cc_get_submenu_items( 'Services' );
       <div class="industrial-card">
         <div>
           <h3>Custom Control Panels</h3>
-          <p>UL 508A and UL 698A intrinsically safe control panels, custom HMI consoles, and motor control centers engineered for hazardous environments.</p>
+          <p>UL 508A intrinsically safe control panels, custom HMI consoles, and motor control centers engineered for hazardous environments.</p>
         </div>
         <a href="<?php echo esc_url( home_url( '/services/assembly-packaging' ) ); ?>" class="card-link">Panel Engineering &rarr;</a>
       </div>
@@ -62,7 +64,7 @@ $service_items  = cc_get_submenu_items( 'Services' );
       <div class="industrial-card">
         <div>
           <h3>SCADA &amp; PLC Programming</h3>
-          <p>Multi-platform automation logic (Ignition, Rockwell, Siemens, AVEVA) featuring real-time data acquisition, alarming, and HMI design.</p>
+          <p>Multi-platform automation logic (Ignition, Rockwell, Schneider, AVEVA) featuring real-time data acquisition, alarming, and HMI design.</p>
         </div>
         <a href="<?php echo esc_url( home_url( '/services/programming' ) ); ?>" class="card-link">Automation Services &rarr;</a>
       </div>
