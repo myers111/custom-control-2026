@@ -27,16 +27,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 <?php wp_body_open(); ?>
 
 	<header class="site-header">
-		<div class="left-box"><?php
-			if (has_custom_logo()) {
-				$custom_logo_id = get_theme_mod('custom_logo');
-				$logo = wp_get_attachment_image_src($custom_logo_id, 'full'); ?>
-				<a href="<?php echo esc_url( home_url( '/' ) ); ?>">
-					<img src="<?php echo esc_url($logo[0]); ?>" title="<?php echo esc_attr(get_bloginfo('name')); ?>" />
-				</a><?php
-			} ?>
-		</div>
-		<div class="right-box">
+		<div class="container header-inner">
+			<div class="site-logo"><?php
+				if (has_custom_logo()) {
+					$custom_logo_id = get_theme_mod('custom_logo');
+					$logo = wp_get_attachment_image_src($custom_logo_id, 'full'); ?>
+					<a href="<?php echo esc_url( home_url( '/' ) ); ?>">
+						<img src="<?php echo esc_url($logo[0]); ?>" title="<?php echo esc_attr(get_bloginfo('name')); ?>" />
+					</a><?php
+				} ?>
+			</div>
 			<nav class="theme-navigation-wrapper"> <?php
 				if ( has_nav_menu( 'primary-menu' ) ) {
 					wp_nav_menu( array(
