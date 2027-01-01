@@ -6,9 +6,9 @@
  * @since 1.0.0
  */
 
-function cc_get_hero_banner() {
+function cc_hero_banner() {
 
-  include 'hero_banner.php';
+  include __DIR__ . '/../hero-banner.php';
 }
 
 function cc_menu_sitemap( $location_slug = 'primary-menu' ) {
