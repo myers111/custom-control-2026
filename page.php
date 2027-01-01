@@ -19,6 +19,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_header();
 
+cc_get_hero_banner();
+
 while (have_posts()) : the_post();
 
     $hero_bg = has_post_thumbnail() ? get_the_post_thumbnail_url(get_the_ID(), 'full') : '';
