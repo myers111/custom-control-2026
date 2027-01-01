@@ -56,8 +56,14 @@
     transition: color 0.15s ease-in-out;
 }
 
+.cc-popover-trigger:hover,
+.cc-popover-trigger:focus {
+    color: #135e96;
+}
+
 /* Turn both the label and value blue on row hover, focus, or while open */
 .cc-meta-row:hover .cc-meta-label,
+.cc-meta-row:hover .cc-trigger-text,
 .cc-meta-row:hover .cc-popover-trigger,
 .cc-meta-row:focus-within .cc-meta-label,
 .cc-popover-trigger:focus,
