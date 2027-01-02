@@ -49,6 +49,7 @@ a {
   letter-spacing: 0.6px;
   padding: 13px 26px;
   border-radius: 3px;
+  text-transform: uppercase;
 }
 
 .btn-primary:hover {

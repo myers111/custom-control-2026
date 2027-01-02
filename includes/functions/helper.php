@@ -11,6 +11,11 @@ function cc_hero_banner() {
   include __DIR__ . '/../hero-banner.php';
 }
 
+function cc_cta_banner() {
+
+  include __DIR__ . '/../cta-banner.php';
+}
+
 function cc_menu_sitemap( $location_slug = 'primary-menu' ) {
 
     $locations = get_nav_menu_locations();

@@ -17,28 +17,35 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
-//$post_id = get_the_ID();
+$post_id = get_the_ID();
 
-$hero_bg = has_post_thumbnail() ? get_the_post_thumbnail_url(get_the_ID(), 'full') : '';
-$parent_id = wp_get_post_parent_id(get_the_ID());
+$hero_bg = has_post_thumbnail() ? get_the_post_thumbnail_url( $post_id, 'full' ) : '';
+$parent_id = wp_get_post_parent_id( $post_id );
+$cta_button = get_post_meta( $post_id, '_cta_button', true );
 
-//$replace_map = ['-' => ' ', '_' => ' '];
+$home = 'Home';
+$slug = get_post_field( 'post_name', $post_id );
+$replace_map = ['-' => ' ', '_' => ' ']; ?>
 
-<section class="hero-banner" style="<?php echo $hero_bg ? 'background-image: url(' . esc_url($hero_bg) . ');' : ''; ?>">
+<section class="hero-banner" style="<?php echo $hero_bg ? 'background-image: url(' . esc_url( $hero_bg ) . ');' : ''; ?>">
   <div class="container">
     <div class="hero-content">
-      <div class="breadcrumb">
-        Home /
-        <?php if ($parent_id) : ?>
-          <?php echo esc_html( the_title($parent_id) ); ?> /
-        <?php endif; ?>
-        <span><?php the_title(); ?></span>
-      </div>
-      <h1><?php the_title(); ?></h1>
-      <?php if (has_excerpt()) : ?>
-        <p><?php echo esc_html(get_the_excerpt()); ?></p>
+      <?php if ( strcasecmp( $home, $slug ) !== 0 ) : ?>
+        <div class="breadcrumb">
+          <?php echo esc_html( $home ); ?> /
+          <?php if ( $parent_id ) : ?>
+            <?php echo esc_html( strtr( get_post_field( 'post_name', $parent_id ), $replace_map ) ); ?> /
+          <?php endif; ?>
+          <span><?php echo esc_html( strtr( $slug, $replace_map ) ); ?></span>
+        </div>
       <?php endif; ?>
-      <a href="<?php echo esc_url(home_url('/contact-us')); ?>" class="btn-primary">Discuss Your Project &rarr;</a>
+      <h1><?php the_title(); ?></h1>
+      <?php if ( has_excerpt() ) : ?>
+        <p><?php echo esc_html( get_the_excerpt() ); ?></p>
+      <?php endif; ?>
+      <?php if ($cta_button) : ?>
+        <a href="<?php echo esc_url(home_url('/contact-us')); ?>" class="btn-primary"><?php echo $cta_button; ?> &rarr;</a>
+      <?php endif; ?>
     </div>
   </div>
 </section>

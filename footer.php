@@ -12,25 +12,6 @@
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
-} 
-
-if ( have_posts() ) {
-
-  the_post();
-
-  $post_id = get_the_ID();
-
-  $cta_message = get_post_meta( $post_id, '_cta_message_id', true );
-  $cta_button = get_post_meta( $post_id, '_cta_button_id', true );
-
-  if ( $cta_message ) { ?>
-    <section class="cta-strip">
-      <div class="container cta-strip-inner">
-        <h2><?php echo esc_html( $cta_message ); ?></h2>
-        <a href="<?php echo esc_url(home_url('/contact-us')); ?>" class="btn-primary"><?php echo $cta_button ? esc_html( $cta_button ) : "Contact Us"; ?> &rarr;</a>
-      </div>
-    </section><?php 
-  }
 } ?>
 
 <footer class="site-footer">

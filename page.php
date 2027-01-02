@@ -45,6 +45,8 @@ while (have_posts()) : the_post();
     </div>
   </section><?php
 
+  cc_cta_banner();
+
 endwhile;
 
 get_footer();
