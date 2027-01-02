@@ -59,7 +59,20 @@ function cc_render_meta_box( $post ) {
 
     $groups = array(
         array(
-            'heading' => 'Contact Usv',
+            'heading' => 'Bannner',
+            'fields'  => array(
+                array(
+                    'name'        => 'cta_caption',
+                    'meta_key'    => '_cta_caption',
+                    'label'       => 'Caption',
+                    'placeholder' => 'None',
+                    'type'        => 'textarea',
+                    'value'       => get_post_meta( $post->ID, '_cta_caption', true ),
+                ),
+            ),
+        ),
+        array(
+            'heading' => 'Contact Us',
             'fields'  => array(
                 array(
                     'name'        => 'cta_message',
@@ -79,62 +92,54 @@ function cc_render_meta_box( $post ) {
                 ),
             ),
         ),
-        array(
-            'heading' => 'Bannner',
-            'fields'  => array(
-                array(
-                    'name'        => 'cta_caption',
-                    'meta_key'    => '_cta_caption',
-                    'label'       => 'Caption',
-                    'placeholder' => 'None',
-                    'type'        => 'textarea',
-                    'value'       => get_post_meta( $post->ID, '_cta_caption', true ),
-                ),
-            ),
-        ),
     ); ?>
 
-    <span class="cc-meta-heading">Contact Us</span>
     <div class="cc-meta-table">
-        <?php foreach ( $fields as $field ) :
-            $display_text = ! empty( $field['value'] ) ? $field['value'] : $field['placeholder']; ?>
-            <div class="cc-meta-row" data-cc-popover-wrapper data-placeholder="<?php echo esc_attr( $field['placeholder'] ); ?>">
-                <span class="cc-meta-label"><?php echo esc_html( $field['label'] ); ?></span>
-                <button type="button" class="cc-popover-trigger" aria-expanded="false">
-                    <span class="cc-trigger-text"><?php echo esc_html( $display_text ); ?></span>
-                    <span class="cc-edit-icon" aria-hidden="true">
-                        <svg xmlns="http://w3.org" viewBox="0 0 24 24" width="24" height="24" focusable="false">
-                            <path d="m19 7-3-3-8.5 8.5-1 4 4-1L19 7Zm-7 11.5H5V20h7v-1.5Z"></path>
-                        </svg>
-                    </span>
-                </button>
+        <?php foreach ( $groups as $group ) : ?>
+            <div class="cc-meta-group-heading"><?php echo esc_html( $group['heading'] ); ?></div>
 
-                <div class="cc-popover-box" hidden>
-                    <div class="cc-popover-header">
-                        <strong><?php echo esc_html( $field['label'] ); ?></strong>
-                        <button type="button" class="cc-popover-close" aria-label="Close">
-                            <span class="dashicons dashicons-no-alt"></span>
-                        </button>
+            <?php foreach ( $group['fields'] as $field ) :
+                $is_empty = empty( $field['value'] );
+                $display_text = ! $is_empty ? $field['value'] : $field['placeholder'];
+            ?>
+                <div class="cc-meta-row" data-cc-popover-wrapper data-placeholder="<?php echo esc_attr( $field['placeholder'] ); ?>">
+                    <span class="cc-meta-label"><?php echo esc_html( $field['label'] ); ?></span>
+                    <button type="button" class="cc-popover-trigger" aria-expanded="false">
+                        <span class="cc-trigger-text<?php echo $is_empty ? ' is-empty' : ''; ?>"><?php echo esc_html( $display_text ); ?></span>
+                        <span class="cc-edit-icon" aria-hidden="true">
+                            <svg xmlns="http://w3.org" viewBox="0 0 24 24" width="24" height="24" focusable="false">
+                                <path d="m19 7-3-3-8.5 8.5-1 4 4-1L19 7Zm-7 11.5H5V20h7v-1.5Z"></path>
+                            </svg>
+                        </span>
+                    </button>
+
+                    <div class="cc-popover-box" hidden>
+                        <div class="cc-popover-header">
+                            <strong><?php echo esc_html( $field['label'] ); ?></strong>
+                            <button type="button" class="cc-popover-close" aria-label="Close">
+                                <span class="dashicons dashicons-no-alt"></span>
+                            </button>
+                        </div>
+
+                        <?php if ( 'textarea' === $field['type'] ) : ?>
+                            <textarea
+                                name="<?php echo esc_attr( $field['name'] ); ?>"
+                                rows="4"
+                                class="widefat cc-popover-input"
+                                placeholder="<?php echo esc_attr( $field['placeholder'] ); ?>"
+                            ><?php echo esc_textarea( $field['value'] ); ?></textarea>
+                        <?php else : ?>
+                            <input
+                                type="<?php echo esc_attr( $field['type'] ); ?>"
+                                name="<?php echo esc_attr( $field['name'] ); ?>"
+                                value="<?php echo esc_attr( $field['value'] ); ?>"
+                                class="widefat cc-popover-input"
+                                placeholder="<?php echo esc_attr( $field['placeholder'] ); ?>"
+                            />
+                        <?php endif; ?>
                     </div>
-
-                    <?php if ( 'textarea' === $field['type'] ) : ?>
-                        <textarea
-                            name="<?php echo esc_attr( $field['name'] ); ?>"
-                            rows="4"
-                            class="widefat cc-popover-input"
-                            placeholder="<?php echo esc_attr( $field['placeholder'] ); ?>"
-                        ><?php echo esc_textarea( $field['value'] ); ?></textarea>
-                    <?php else : ?>
-                        <input
-                            type="text"
-                            name="<?php echo esc_attr( $field['name'] ); ?>"
-                            value="<?php echo esc_attr( $field['value'] ); ?>"
-                            class="widefat cc-popover-input"
-                            placeholder="<?php echo esc_attr( $field['placeholder'] ); ?>"
-                        />
-                    <?php endif; ?>
                 </div>
-            </div>
+            <?php endforeach; ?>
         <?php endforeach; ?>
     </div><?php
 }
@@ -171,6 +176,15 @@ function cc_save_page_meta( $post_id ) {
     else {
         
         delete_post_meta( $post_id, '_cta_button' );
+    }
+
+    if (isset($_POST['cta_caption'])) {
+
+        update_post_meta( $post_id, '_cta_caption', sanitize_text_field( wp_unslash( $_POST['cta_caption'] ) ) );
+    }
+    else {
+        
+        delete_post_meta( $post_id, '_cta_caption' );
     }
 }
 add_action( 'save_post_page', 'cc_save_page_meta' );

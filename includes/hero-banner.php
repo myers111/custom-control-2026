@@ -21,25 +21,27 @@ $post_id = get_the_ID();
 
 $hero_bg = has_post_thumbnail() ? get_the_post_thumbnail_url( $post_id, 'full' ) : '';
 $parent_id = wp_get_post_parent_id( $post_id );
+$cta_caption = get_post_meta( $post_id, '_cta_caption', true );
 $cta_button = get_post_meta( $post_id, '_cta_button', true );
 
 $home = 'Home';
-$slug = get_post_field( 'post_name', $post_id );
-$replace_map = ['-' => ' ', '_' => ' ']; ?>
+$title = get_the_title( $post_id ); ?>
 
 <section class="hero-banner" style="<?php echo $hero_bg ? 'background-image: url(' . esc_url( $hero_bg ) . ');' : ''; ?>">
   <div class="container">
     <div class="hero-content">
-      <?php if ( strcasecmp( $home, $slug ) !== 0 ) : ?>
+      <?php if ( strcasecmp( $home, $title ) !== 0 ) : ?>
         <div class="breadcrumb">
           <?php echo esc_html( $home ); ?> /
           <?php if ( $parent_id ) : ?>
-            <?php echo esc_html( strtr( get_post_field( 'post_name', $parent_id ), $replace_map ) ); ?> /
+            <?php echo esc_html( get_the_title( $parent_id ) ); ?> /
           <?php endif; ?>
-          <span><?php echo esc_html( strtr( $slug, $replace_map ) ); ?></span>
+          <span><?php echo esc_html( $title ); ?></span>
         </div>
       <?php endif; ?>
-      <h1><?php the_title(); ?></h1>
+      <?php if ( $cta_caption ) : ?>
+        <h1><?php echo esc_html( $cta_caption ); ?></h1>
+      <?php endif; ?>
       <?php if ( has_excerpt() ) : ?>
         <p><?php echo esc_html( get_the_excerpt() ); ?></p>
       <?php endif; ?>
