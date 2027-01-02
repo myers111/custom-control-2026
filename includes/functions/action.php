@@ -12,6 +12,23 @@ function cc_admin_enqueue_styles() {
 }
 add_action( 'admin_enqueue_scripts', 'cc_admin_enqueue_styles' );
 
+function cc_admin_enqueue_scripts( $hook ) {
+    
+    if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) return;
+
+    $screen = get_current_screen();
+    if ( ! $screen || 'page' !== $screen->post_type ) return;
+
+    wp_enqueue_script(
+        'cc-admin-meta-popover',
+        get_template_directory_uri() . '/includes/js/page-admin.js',
+        array(),
+        '1.0.0',
+        true
+    );
+}
+add_action('admin_enqueue_scripts', 'cc_admin_enqueue_scripts');
+
 function cc_enqueue_styles() {
 
     wp_enqueue_style( 'main-styles', get_stylesheet_uri() );

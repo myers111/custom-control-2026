@@ -16,7 +16,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(21, 25, 30, 0.92) 0%, rgba(30, 36, 43, 0.78) 52%, rgba(30, 36, 43, 0.25) 100%);
+  background: linear-gradient(90deg, rgba(21, 25, 30, 0.92) 0%, rgba(30, 36, 43, 0.4) 52%, rgba(30, 36, 43, 0) 100%);
 }
 
 /* Align hero-content to the left side of the 1240px site container */
